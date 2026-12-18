@@ -98,6 +98,10 @@ function ensurePrefix(name, homeDir) {
     } catch { return false; }
   };
   if (fs.existsSync(marker) && fs.existsSync(path.join(pfx, 'system.reg')) && linkOk()) return pfx;
+  ensureDir(pfx);   // Wine chdir's into WINEPREFIX before it can make the prefix: the folder (and its
+                    // parents) must already exist, or wineboot fails with "chdir to ...: No such file
+                    // or directory" (seen with Ubuntu's wine 9.0). Making it here is always safe:
+                    // an existing empty folder does not bother Wine, and wineboot fills it in.
   const wine = findWine();
   if (!wine) fail('Wine was not found. Install it (on Pop!_OS / Ubuntu: sudo apt install wine64, or a newer build from winehq.org), then run set-up again.');
   if (!fs.existsSync(path.join(pfx, 'system.reg'))) {
