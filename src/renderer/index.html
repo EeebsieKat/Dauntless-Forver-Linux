@@ -1,0 +1,833 @@
+<!doctype html>
+<!--
+  Dauntless Forever - launcher
+  Copyright (C) 2026 Addison2k. https://github.com/addison2k/DauntlessForever
+  Licence: AGPL-3.0-only. Keep this notice: the licence requires it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>Dauntless Forever</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="friends.css">
+<link rel="stylesheet" href="hostmode.css">
+<link rel="stylesheet" href="builds.css">
+</head>
+<body>
+<header class="titlebar"><img class="titlebar-mark" src="mark.png" alt="" width="16" height="16"><span class="titlebar-name">Dauntless Forever</span><span class="tb-btns" id="tb-btns" hidden><button class="tb-btn" id="tb-min" title="Minimize" aria-hidden="true">&#x2500;</button><button class="tb-btn" id="tb-max" title="Maximize" aria-hidden="true">&#x25a1;</button><button class="tb-btn tb-close" id="tb-close" title="Close" aria-hidden="true">&#x2715;</button></span></header>
+<div class="app">
+<aside class="side">
+  <div class="side-brand">
+    <img class="mark" src="mark.png" alt="" width="40" height="40">
+    <div><div class="brand-name">Dauntless Forever</div><div class="brand-sub" id="brand-sub">solo or with friends</div></div>
+  </div>
+  <nav class="nav" id="nav">
+    <button class="nav-item selected" data-page="play"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 3v10l8-5z" fill="currentColor"/></svg></span>Play</button>
+    <button class="nav-item" data-page="forever" hidden><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.2c2.2 0 3.6 1.5 3.6 3.4 0 2.6-3.6 5.6-3.6 5.6S4.4 8.2 4.4 5.6C4.4 3.7 5.8 2.2 8 2.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Forever<span class="nav-new">Beta</span></button>
+    <button class="nav-item" data-page="host"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="9" width="11" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5.2" cy="4.75" r=".9" fill="currentColor"/><circle cx="5.2" cy="11.25" r=".9" fill="currentColor"/></svg></span>Host Mode<span class="nav-dot" id="nav-host-dot" hidden></span></button>
+    <button class="nav-item" data-page="seasons"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6z" fill="currentColor"/></svg></span>Hunt Pass</button>
+    <button class="nav-item" data-page="events"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5 13.5 8 8 13.5 2.5 8z" fill="currentColor"/></svg></span>Events</button>
+    <button class="nav-item" data-page="rules"><span class="nav-ico ic-rules" aria-hidden="true"></span>Game Rules</button>
+    <button class="nav-item" data-page="items"><span class="nav-ico ic-items" aria-hidden="true"></span>Inventory</button>
+    <button class="nav-item" data-page="builds"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16"><path d="M3 3h10v10H3zM6 3v10M3 7h10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span id="build-nav-label">Builds</span><span class="nav-new" id="build-nav-new">New</span></button>
+    <button class="nav-item" data-page="meta" id="meta-nav" hidden><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5h8v3a4 4 0 0 1-8 0zM4 4H2v1a2 2 0 0 0 2 2M12 4h2v1a2 2 0 0 1-2 2M8 9.5V12M5.5 13.5h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span>Meta</span><span class="nav-new">New</span></button>
+    <button class="nav-item" data-page="slayer"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5.5h9M9 3l2.5 2.5L9 8M13.5 10.5h-9M7 8l-2.5 2.5L7 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Slayer copy<span class="nav-new">New</span></button>
+    <button class="nav-item" data-page="mods"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.8 13.4 4.9v6.2L8 14.2 2.6 11.1V4.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Mods</button>
+    <button class="nav-item" data-page="patches" hidden><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Patch notes</button>
+    <button class="nav-item" data-page="settings"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.7 1.5h2.6l.4 1.8 1.2.7 1.8-.6 1.3 2.2-1.4 1.3v1.4l1.4 1.3-1.3 2.2-1.8-.6-1.2.7-.4 1.8H6.7l-.4-1.8-1.2-.7-1.8.6-1.3-2.2 1.4-1.3V7.6L2 6.3l1.3-2.2 1.8.6 1.2-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Settings</button>
+    <button class="nav-item" data-page="credits"><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13.6 2.6 8.4A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 5.4 4.2z" fill="currentColor"/></svg></span>Credits</button>
+    <button class="nav-item" data-page="help"><span class="nav-ico">?</span>Send my logs</button>
+  </nav>
+  <div class="side-foot">
+    <a class="side-link discord" id="lnk-discord" data-url="" hidden><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg></span><span id="lnk-discord-text">Join the Discord</span></a>
+    <div class="side-rule"></div>
+    <a class="side-link ask" id="lnk-ask" data-url="" hidden>
+      <span class="ask-ico dc" aria-hidden="true"></span>
+      <span class="ask-text"><span class="ask-title" id="lnk-ask-title">Join the Discord</span><span class="ask-sub">Questions, groups, news</span></span>
+    </a>
+    <a class="side-link" id="lnk-patreon" data-url="" hidden><span class="nav-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5 13.5 8 8 13.5 2.5 8z" fill="currentColor"/></svg></span>Support on Patreon</a>
+    <div class="side-meta"><span id="side-ver">Dauntless Forever</span> - <a href="#" id="lnk-source" data-url="https://github.com/addison2k/DauntlessForever">source</a></div>
+    <div class="side-meta" id="side-linked" data-i18n-skip hidden></div>
+  </div>
+</aside>
+
+<main class="content">
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="banners"><!-- DF-BANNER-FLOAT (Oct 31): the update bars float over the top of the page; showing or dismissing one moves nothing -->
+<div class="banner launcher-up" id="banner-up" hidden><span id="banner-up-text"></span><span class="banner-acts"><button class="ghost" id="banner-up-get">Download</button><button class="link" id="banner-up-close">Later</button></span></div>
+<div class="banner" id="banner" hidden><span id="banner-text"></span><button class="link" id="banner-close">Dismiss</button></div>
+</div>
+
+<!-- ============================================================ Play -->
+<section class="page" id="page-play">
+  <!-- DF-V2-PLAYUI (Addison, Oct 27): "Game version" tabs for the playable builds; "Upcoming" opens the classic cards of the ones still being made -->
+  <div class="gv-label">Game version</div>
+  <div class="gv-tabs" id="gv-tabs" role="tablist" aria-label="Versions"></div>
+  <ol class="strip" id="shelf" aria-label="Upcoming versions" hidden></ol>
+
+  <div class="detail-empty" id="detail-empty">Pick a build above.</div>
+  <div class="detail-body" id="detail-body" hidden>
+    <!-- DF-V2-PLAYUI: the hero card (art per version, hero-162.jpg / hero-1147.jpg) -->
+    <div class="title-block hero" id="hero">
+      <div class="hero-kicker">Dauntless</div>
+      <div class="title-row">
+        <h1 class="ver" id="d-ver">1.14.7</h1>
+      </div>
+      <p class="hero-era" id="d-era"></p>
+      <div class="hero-pill-row"><span class="pill" id="d-pill">Ready</span></div>
+      <p class="blurb" id="d-blurb"></p>
+      <p class="meta" id="d-meta"></p>
+      <!-- DF-INFINITE v4: the blurb and build line fold behind Details under 1.14.7 -->
+      <button class="ghost hero-details" id="hero-details" type="button">Details<span class="inf-fold-chev" aria-hidden="true"></span></button>
+    </div>
+
+    <ol class="path" id="path">
+      <li class="step" data-step="game"><span class="step-n">1</span><div><div class="step-name">Game files</div><div class="step-sub" id="s-game"></div></div></li>
+      <li class="step" data-step="setup"><span class="step-n">2</span><div><div class="step-name">Set-up</div><div class="step-sub" id="s-setup"></div></div></li>
+      <li class="step" data-step="play"><span class="step-n">3</span><div><div class="step-name">Play</div><div class="step-sub" id="s-play"></div></div></li>
+      <li class="step step-more"><button class="ghost" id="btn-more">More</button></li>
+    </ol>
+    <!-- DF-INFINITE v2 (Nov 6): the Forever tab's nodes land here (forever.js moves them once): the set-up/update
+         notice, whichever of the Region / PC rating cards is open (folded ones sit in the hero), the how-it-works
+         panes, and the notes/errors. The buttons dock at the bottom of the page (#play-dock). -->
+    <div class="inf-only" id="inf-drop"></div>
+    <div class="inf-panel inf-only" id="inf-panel">
+      <div class="inf-head">
+        <div class="inf-head-text"><div class="inf-title">Infinite</div><div class="inf-tag">A shared world. Your Slayer saved online.</div><div class="inf-req">Both steps are required before your first connection.</div></div>
+        <span class="inf-slot" id="inf-slot-pill"></span>
+      </div>
+      <div id="inf-cards"></div>
+      <button class="inf-howlink" id="inf-how-btn" type="button">How Infinite works<span class="inf-fold-chev" aria-hidden="true"></span></button>
+      <div id="inf-how" hidden></div>
+      <div id="inf-msgs"></div>
+    </div>
+
+    <div class="progress" id="progress" hidden>
+      <div class="progress-head"><span id="p-label">Downloading</span><span id="p-right"></span></div>
+      <div class="bar"><div class="bar-fill" id="p-fill"></div></div>
+      <div class="progress-foot" id="p-foot"></div>
+      <div id="p2" hidden style="margin-top: 14px"><div class="progress-head"><span id="p2-label"></span><span id="p2-right"></span></div><div class="bar"><div class="bar-fill" id="p2-fill"></div></div><div class="progress-foot" id="p2-foot"></div></div>
+    </div>
+
+    <div class="log" id="log" hidden>
+      <div class="log-head"><span id="log-title">What's happening</span><button class="link" id="btn-log-clear">Clear</button></div>
+      <pre class="log-body" id="log-body" data-i18n-skip></pre>
+    </div>
+
+    <div class="notes" id="notes">
+      <div class="note-col"><h3>Works so far</h3><ul id="d-works"></ul></div>
+      <div class="note-col"><h3>Not yet</h3><ul id="d-not"></ul></div>
+    </div>
+
+    <div class="dock" id="play-dock">
+    <div class="action-row">
+      <div class="action-main">
+        <button class="primary" id="btn-primary">Play</button>
+        <button class="host-btn online-btn" id="btn-online" hidden><span class="ic-globe host-ico" aria-hidden="true"></span><span class="lbl">Play online</span></button>
+        <button class="host-btn" id="btn-host" hidden><span class="ic-friends host-ico" aria-hidden="true"></span>Host with friends</button>
+      </div>
+      <div class="action-side">
+        <button class="ghost" id="btn-stop" hidden>Stop everything</button>
+        <button class="ghost" id="btn-cancel" hidden>Cancel download</button>
+      </div>
+      <!-- DF-INFINITE v3: "Now playing" over the button whose game is running (app.js renderHostButton) -->
+      <div class="action-caps" id="action-caps"><span id="cap-solo">Now playing</span><span id="cap-host">Now playing</span><span id="cap-inf" class="inf-only">Now playing</span><span id="cap-online" class="online-only">Now playing</span></div>
+      <div class="action-subs" id="action-subs"><span>Your local Slayer</span><span><span class="sub-host">Your local Slayer, with friends</span><span class="sub-host-link">With friends, or <button class="link sub-link" id="btn-online-link" type="button">join an open game</button></span></span><span class="inf-only">Shared world. Saved online.</span><span class="online-only">Join anyone's open game</span></div>
+      <!-- DF-INFINITE v4: Light hosting (and anything else about hosting) folds under the Host button -->
+      <div class="host-opts-wrap" id="host-opts-wrap" hidden><button class="host-opts-btn" id="host-opts-btn" type="button" title="Host options" aria-label="Host options"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="host-opts" id="host-opts" hidden>
+    <label class="host-opt" id="host-opt" hidden><input type="checkbox" id="opt-randoms"><span><span class="opt-name">Allow randoms</span><span class="opt-sub">Players using Play online can join your game</span></span></label>
+    <label class="host-opt" id="host-light-opt" hidden><input type="checkbox" id="opt-light"><span><span class="opt-name">Light hosting</span><span class="opt-sub">For older PCs: the server only runs while your game is open</span></span></label>
+        </div>
+      </div>
+      <div class="inf-only" id="inf-status"></div>
+
+    </div>
+    <div class="warn-box" id="d-warn" hidden></div>
+    <p class="action-note" id="action-note"></p>
+
+    <div class="menu" id="more-menu" hidden>
+      <button data-act="pick"><span class="mk mk-grey" data-i18n-skip>A</span>Use a game folder I already have</button>
+      <button data-act="setup"><span class="mk mk-gold" data-i18n-skip>B</span>Run set-up again</button>
+      <button data-act="import" hidden><span class="mk mk-gold" data-i18n-skip>C</span>Bring my Dauntless Revived (1.4.4) character</button>
+      <button data-act="importfix" hidden><span class="mk mk-gold" data-i18n-skip>D</span>Fix the tutorial after a Revived import</button>
+      <button data-act="check"><span class="mk mk-gold" data-i18n-skip>E</span>Check the game files (repairs missing or damaged files)</button>
+      <button data-act="pkgrepair"><span class="mk mk-gold" data-i18n-skip>F</span>Repair the launcher files (puts the server files back)</button>
+      <button data-act="appdata" hidden><span class="mk mk-gold" data-i18n-skip>G</span>Fix the Windows AppData setting (the game cannot use its own settings folder)</button>
+      <button data-act="avallow"><span class="mk mk-blue" data-i18n-skip>H</span>Allow in the antivirus (Defender: adds the exclusions; others: shows what to add)</button>
+      <button data-act="firewall"><span class="mk mk-blue" data-i18n-skip>I</span>Fix the firewall (allow the launcher, Node and the game)</button>
+      <button data-act="opengame"><span class="mk mk-teal" data-i18n-skip>J</span>Open the game folder</button>
+      <button data-act="openver"><span class="mk mk-teal" data-i18n-skip>K</span>Open this version's launcher folder (save, logs)</button>
+      <button data-act="report"><span class="mk mk-teal" data-i18n-skip>L</span>Send my logs to the Dauntless Forever team</button>
+      <button data-act="readme"><span class="mk mk-teal" data-i18n-skip>M</span>Read this version's README</button>
+      <button data-act="delpartial" class="danger"><span class="mk mk-red" data-i18n-skip>N</span>Delete the unfinished download (frees space)</button>
+      <button data-act="uninstall" class="danger"><span class="mk mk-red" data-i18n-skip>O</span>Uninstall: put the game folder back</button>
+    </div>
+    </div>
+
+    <!-- DF-FH-BANNER (Oct 22): Forever Hunts teaser, a picture only (no link yet). DF-FH-LIGHT: moving sun shafts and dust over it (fh-banner.js) -->
+    <div class="fh-banner" id="fh-banner" role="button" tabindex="0" aria-label="Forever Hunts beta: open the Forever tab">
+      <canvas class="fh-rays" id="fh-rays" aria-hidden="true"></canvas>
+      <span class="fh-text">
+        <span class="fh-kicker">Beta - live now</span>
+        <span class="fh-title">Forever Hunts</span>
+        <span class="fh-sub">The hunt never ends. Open the Forever tab.</span>
+      </span>
+      <button class="fh-close" id="fh-close" type="button" title="Hide this banner" aria-label="Hide this banner">&times;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Host Mode -->
+<section class="page" id="page-forever" hidden>
+  <h1 class="page-title">Forever</h1>
+  <p class="lead">One world for everyone: open hunts up to 8, hosts that hand over without a loading-screen-to-menu, fresh seasonal characters. Press Play Forever and the director puts you in a world with room, or has this PC host one.</p>
+  <div id="fv-missing" class="card" hidden>
+    <div class="card-head"><h2 id="fv-missing-title">Infinite is not set up on this PC</h2><span class="pill">Beta</span></div>
+    <p id="fv-missing-text"></p>
+    <div class="hm-inline"><button class="primary-sm" id="fv-setup">Set up Infinite</button></div>
+  </div>
+  <!-- DF25: Forever 2.5 - region, rating, play. Shown when network.json names a 2.5 director; the v2 blocks (.fv-v2) hide. -->
+  <div id="fv25" hidden>
+    <div class="hero has-art fv25-hero" id="fv25-hero">
+      <div id="fv25-drop"></div>
+      <div class="fv25-brand">Dauntless</div>
+      <div class="fv25-title-row"><h1 class="fv25-ver">Forever</h1><span class="fv25-beta">Beta</span></div>
+      <p class="fv25-era">A shared world. Your Slayer saved online.</p>
+      <p class="fv25-tag">A town that stays open. Hunts powered by players.</p>
+      <div class="hero-pill-row"><span class="pill ready" id="fv25-hero-pill">Ready to play</span></div>
+      <button class="ghost fv25-more" id="fv25-more" type="button">More</button>
+      <div id="fv25-more-wrap"></div>
+    </div>
+    <div class="fv25-cards">
+      <div class="fv25-step" id="fv25-s1">
+        <button class="fv25-head" id="fv25-s1-head" type="button">
+          <span class="fv25-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <span class="fv25-head-text"><span class="fv25-label">Region</span><span class="fv25-answer" id="fv25-s1-sub"></span><span class="fv25-hint" id="fv25-s1-hint">Where your Ramsgate runs.</span></span>
+          <span class="fv25-change" id="fv25-s1-change">Change</span>
+        </button>
+        <div class="fv25-body" id="fv25-s1-body">
+          <p class="small">Each region has its own Ramsgate. Hunts run on players' PCs wherever they are. Pick the one closest to you, or Any for the busiest town right now.</p>
+          <div class="fv25-regions" id="fv25-regions"></div>
+        </div>
+      </div>
+      <div class="fv25-step" id="fv25-s2">
+        <button class="fv25-head" id="fv25-s2-head" type="button">
+          <span class="fv25-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4.5" width="18" height="12" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="fv25-head-text"><span class="fv25-label">PC rating</span><span class="fv25-answer" id="fv25-s2-sub"></span><span class="fv25-hint">Helps choose who hosts hunts.</span></span>
+          <span class="fv25-change" id="fv25-s2-change">Change</span>
+        </button>
+        <div class="fv25-body" id="fv25-s2-body">
+          <p class="small" id="fv25-s2-text">About 20 seconds: upload, connection, CPU and stability. You see every number first. The score decides whether this PC is handed other people's hunts; the hunts you open run on it either way.</p>
+          <div class="hm-inline"><button class="primary-sm" id="fv25-check">Rate this PC</button><button class="ghost hm-small" id="fv25-rerate" hidden>Rate again</button><button class="ghost hm-small" id="fv25-forget" hidden>Forget the rating</button><button class="ghost hm-small" id="fv25-skip">Play without a rating</button></div>
+          <div id="fv25-check-result" class="fv-check"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fv25-play-wrap">
+      <button class="primary fv25-play" id="fv25-play">Play Infinite</button>
+      <button class="ghost fv25-stop" id="fv25-stop" hidden>Stop Infinite</button>
+    </div>
+    <div class="fv25-status-row">
+      <div class="hm-status"><span class="hm-dot" id="fv25-dot" aria-hidden="true"></span><div class="hm-status-text"><div class="hm-state" id="fv25-state">Not playing</div><div class="hm-sub" id="fv25-sub"></div></div></div>
+    </div>
+    <div class="fv25-tabs">
+      <button class="fv25-tab on" id="fv25-tab-how" type="button">How Infinite works</button>
+      <button class="fv25-tab" id="fv25-tab-lb" type="button">Key leaderboard <span class="small" id="fv25-lb-sub"></span></button>
+    </div>
+    <div class="fv25-pane" id="fv25-pane-how">
+      <div class="fv25-how3">
+        <div class="fv25-how-item"><span class="fv25-ico big" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><div class="fv25-how-t">Your Slayer</div><div class="fv25-how-d">Saved online. Continue from any PC, and nothing on this PC can roll it back.</div></div></div>
+        <div class="fv25-how-item"><span class="fv25-ico big" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 11.5 12 5l8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V19h11v-8.5M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><div class="fv25-how-t">Your town</div><div class="fv25-how-d">Ramsgate stays open in your region, around the clock.</div></div></div>
+        <div class="fv25-how-item"><span class="fv25-ico big" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 4l11 11M20 4 9 15M4 20l4-4M20 20l-4-4M6 18l2 2M18 18l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><div class="fv25-how-t">Your hunts</div><div class="fv25-how-d">Hosted by players. If the PC running a hunt is the weakest in it by a wide margin, the hunt moves to a better one: a short loading screen, same spot, same behemoth.</div></div></div>
+      </div>
+    </div>
+    <div class="fv25-pane" id="fv25-pane-lb" hidden>
+      <p class="small">Whoever opens a hunt holds its key: the hunt runs on their PC. A key moves to a better PC in the hunt when it has to. This is who carried them.</p>
+      <div class="fv-lb" id="fv25-lb"></div>
+    </div>
+  </div>
+  <div class="card fv-v2" id="fv-steps" hidden>
+    <div class="card-head"><h2>Help make Forever better</h2><span class="pill">Step 1 of 1</span></div>
+    <p>Forever runs on players' PCs. A 20-second check tells the director whether this PC could host hunts for others. You see the numbers first; nothing is sent until you press Send. Play works either way.</p>
+    <div class="hm-inline"><button class="primary-sm" id="fv-step-check">Run the host check</button><button class="ghost hm-small" id="fv-step-skip">Skip</button></div>
+    <div id="fv-step-result" class="fv-check"></div>
+  </div>
+  <div class="hm-top fv-v2">
+    <div class="hm-status">
+      <span class="hm-dot" id="fv-dot" aria-hidden="true"></span>
+      <div class="hm-status-text"><div class="hm-state" id="fv-state">Not playing</div><div class="hm-sub" id="fv-sub"></div></div>
+    </div>
+    <div class="hm-acts">
+      <button class="ghost" id="fv-stop" hidden>Stop</button>
+    </div>
+  </div>
+  <div class="fv-checklist fv-v2" id="fv-checklist"></div>
+  <div class="fv-cards fv-v2" id="fv-cards">
+    <div class="fv-card" id="fv-card-fresh"></div>
+    <div class="fv-card" id="fv-card-any"></div>
+  </div>
+  <div class="hm-inline fv-v2" id="fv-needhost" hidden><button class="primary-sm" id="fv-needhost-check">Run the check and host</button><button class="ghost hm-small" id="fv-needhost-wait">Wait for a world</button></div>
+  <p class="action-note" id="fv-note" aria-live="polite"></p>
+  <p class="action-note err" id="fv-error" hidden></p>
+  <div class="hm-cols fv-v2">
+    <div class="hm-col">
+      <h2 class="list-head">Open worlds <span class="small" id="fv-season"></span></h2>
+      <div class="season-list hm-list" id="fv-board"></div>
+    </div>
+    <div class="hm-col">
+      <h2 class="list-head">Hosting</h2>
+      <p class="small" id="fv-score"></p>
+      <p class="small">Want to help host hunts? The check takes about 20 seconds, measures this PC and your line, and shows you the numbers first. Nothing is sent until you press Send.</p>
+      <div class="hm-inline"><button class="ghost hm-small" id="fv-check">Run the host check</button><button class="ghost hm-small" id="fv-again" hidden>Run again</button><button class="primary-sm" id="fv-send" hidden>Send</button><button class="ghost hm-small" id="fv-clear" hidden>Stop hosting</button><button class="ghost hm-small" id="fv-more">More</button></div>
+      <div class="menu" id="fv-more-menu" hidden>
+        <button data-fv="setup"><span class="mk mk-gold" data-i18n-skip>P</span>Set up Infinite again (fresh Infinite files)</button>
+        <button data-fv="folder"><span class="mk mk-teal" data-i18n-skip>Q</span>Open the Infinite folder (logs, files)</button>
+        <button data-fv="cleanup"><span class="mk mk-gold" data-i18n-skip>R</span>Close anything Infinite left running (fixes "tar exit 1")</button>
+        <button data-act="check">Check the 1.14.7 game files (repairs missing or damaged files)</button>
+        <button data-act="setup">Run 1.14.7 set-up again</button>
+        <button data-act="pkgrepair">Repair the 1.14.7 launcher files (puts the server files back)</button>
+        <button data-act="avallow">Allow in the antivirus (Defender: adds the exclusions; others: shows what to add)</button>
+        <button data-act="firewall">Fix the firewall (allow the launcher, Node and the game)</button>
+        <button data-act="opengame">Open the game folder</button>
+        <button data-act="openver">Open the 1.14.7 launcher folder (save, logs)</button>
+        <button data-act="report">Send my logs to the Dauntless Forever team</button>
+      </div>
+      <div id="fv-check-result" class="fv-check"></div>
+
+    </div>
+  </div>
+  <div class="hm-col fv-v2" id="fv-lb-wrap">
+    <h2 class="list-head">Hosts leaderboard <span class="small" id="fv-lb-sub"></span></h2>
+    <p class="small">Every host who ran a world: time hosted, players helped, player-minutes on their PC, hunts run, takeovers caught.</p>
+    <div class="fv-lb" id="fv-lb"></div>
+  </div>
+  <details class="hm-log-box"><summary>Infinite log</summary><pre class="hm-log" id="fv-log" data-i18n-skip></pre></details>
+</section>
+
+<section class="page" id="page-host" hidden>
+  <h1 class="page-title">Host Mode</h1>
+  <p class="lead">Keep a server running on this PC: a Ramsgate that players join from their launcher, party up in and start hunts from. No game window opens here, and you can still press Play to join it yourself.</p>
+  <div id="hm-none" class="card" hidden>
+    <div class="card-head"><h2>Host Mode needs a version that can host online</h2><span class="pill">Not yet</span></div>
+    <p id="hm-none-text">Download 1.6.2 or 1.14.7 on the Play page and let set-up finish. Host Mode comes with its server files (they update by themselves when the launcher opens).</p>
+  </div>
+  <div id="hm-body" hidden>
+    <div class="hm-top">
+      <div class="hm-status">
+        <span class="hm-dot" id="hm-dot" aria-hidden="true"></span>
+        <div class="hm-status-text"><div class="hm-state" id="hm-state">Off</div><div class="hm-sub" id="hm-sub"></div></div>
+      </div>
+      <div class="hm-acts">
+        <label class="hm-ver" id="hm-ver-wrap" hidden>Version <select id="hm-version"></select></label>
+        <button class="primary-sm" id="hm-start">Start Host Mode</button>
+        <button class="ghost" id="hm-stop-later" hidden title="Players in your server get a line in chat and 60 seconds; their characters are saved home">Stop in 60 s</button>
+        <button class="ghost" id="hm-stop" hidden>Stop now</button>
+      </div>
+    </div>
+    <p class="action-note" id="hm-note" aria-live="polite"></p>
+    <div class="hm-stats" id="hm-stats">
+      <div class="hm-tile"><div class="hm-tile-k">Players</div><div class="hm-tile-v" id="hm-t-players">-</div><div class="hm-tile-s" id="hm-t-players-s"></div></div>
+      <div class="hm-tile"><div class="hm-tile-k">Hunts running</div><div class="hm-tile-v" id="hm-t-hunts">-</div><div class="hm-tile-s" id="hm-t-hunts-s"></div></div>
+      <div class="hm-tile"><div class="hm-tile-k">Up for</div><div class="hm-tile-v" id="hm-t-up">-</div><div class="hm-tile-s" id="hm-t-up-s"></div></div>
+      <div class="hm-tile"><div class="hm-tile-k">Relay</div><div class="hm-tile-v" id="hm-t-relay">-</div><div class="hm-tile-s" id="hm-t-relay-s"></div></div>
+      <div class="hm-tile"><div class="hm-tile-k">This PC</div><div class="hm-tile-v" id="hm-t-pc">-</div><div class="hm-tile-s" id="hm-t-pc-s"></div></div>
+      <div class="hm-tile"><div class="hm-tile-k">Last backup</div><div class="hm-tile-v" id="hm-t-backup">-</div><div class="hm-tile-s" id="hm-t-backup-s"></div></div>
+    </div>
+    <div class="hm-cols">
+      <div class="hm-col">
+        <h2 class="list-head">In your server</h2>
+        <div class="season-list hm-list" id="hm-players"></div>
+        <h2 class="list-head">Ban list</h2>
+        <div class="season-list hm-list" id="hm-bans"></div>
+        <p class="small">A ban stops someone joining again, on a public server too. Someone already in stays until they leave.</p>
+      </div>
+      <div class="hm-col">
+        <h2 class="list-head">Server</h2>
+        <div class="settings">
+          <div class="setting hm-setting"><div><div class="setting-name">Who can join</div><div class="setting-sub" id="hm-mode-sub"></div></div>
+            <div class="hm-seg" role="radiogroup" aria-label="Who can join"><button class="hm-seg-b" id="hm-mode-private" role="radio">Private</button><button class="hm-seg-b" id="hm-mode-public" role="radio">Public</button></div></div>
+          <div class="setting hm-setting"><div><div class="setting-name">Server name</div><div class="setting-sub">Shown to players in their Friends panel and in Play online</div></div><input class="fr-input hm-input" id="hm-name" maxlength="32" spellcheck="false" autocomplete="off"></div>
+          <div class="setting hm-setting"><div><div class="setting-name">Welcome line</div><div class="setting-sub">Said in game chat when someone arrives (optional)</div></div><input class="fr-input hm-input" id="hm-welcome" maxlength="140" spellcheck="false" autocomplete="off" placeholder="Be nice, have fun"></div>
+          <div class="setting hm-setting"><div><div class="setting-name">Player limit</div><div class="setting-sub">Players in the server at once, you not counted. Hunts take 4 each; this PC runs up to 6 hunts at a time.</div></div><select class="hm-select" id="hm-limit"></select></div>
+        </div>
+      </div>
+    </div>
+    <h2 class="list-head">This PC</h2>
+    <div class="settings">
+      <label class="setting hm-check"><div><div class="setting-name">Start when the launcher opens</div><div class="setting-sub">Host Mode starts by itself every time</div></div><input type="checkbox" id="hm-autostart"></label>
+      <label class="setting hm-check" id="hm-windows-row"><div><div class="setting-name">Start with Windows</div><div class="setting-sub" id="hm-windows-sub">The launcher opens minimized when you sign in to Windows and starts Host Mode</div></div><input type="checkbox" id="hm-windows"></label>
+      <label class="setting hm-check"><div><div class="setting-name">Restart by itself</div><div class="setting-sub">If the server or the connection stops, start it again (after a short pause)</div></div><input type="checkbox" id="hm-autorestart"></label>
+      <label class="setting hm-check"><div><div class="setting-name">Keep this PC awake</div><div class="setting-sub">Windows does not go to sleep while Host Mode runs (the screen still turns off)</div></div><input type="checkbox" id="hm-awake"></label>
+      <div class="setting hm-check"><label class="hm-check-l" for="hm-daily"><div class="setting-name">Daily restart</div><div class="setting-sub">A fresh start once a day: players get a line in chat and 60 seconds first, and their characters are saved home</div></label><span class="hm-inline"><input type="time" class="hm-time" id="hm-daily-at" step="60"><input type="checkbox" id="hm-daily"></span></div>
+      <div class="setting hm-check"><label class="hm-check-l" for="hm-backup"><div class="setting-name">Daily save backup</div><div class="setting-sub">A copy of the server's save once a day, newest <select class="hm-select hm-keep" id="hm-keep"></select> kept</div></label><span class="hm-inline"><button class="ghost hm-small" id="hm-backup-now">Back up now</button><button class="ghost hm-small" id="hm-backup-open">Open</button><input type="checkbox" id="hm-backup"></span></div>
+    </div>
+    <details class="hm-log-box" id="hm-log-box"><summary>Host Mode log</summary><pre class="hm-log" id="hm-log" data-i18n-skip></pre></details>
+  </div>
+</section>
+
+<!-- ============================================================ Seasons & mods -->
+<!-- ============================================================ Friends (friends.js / friends.css) -->
+<section class="page" id="page-seasons" hidden>
+  <h1 class="page-title">Hunt Pass</h1>
+  <p class="lead">Pick the Hunt Pass you want to play on. Every pass keeps its own level, so you can switch and come back to where you were.</p>
+  <div class="gv-label">Game version</div>
+  <div class="season-tabs ver-tabs" id="season-vtabs" role="tablist"></div>
+  <div id="season-none" class="card" hidden>
+    <div class="card-head"><h2>No Hunt Pass for this version yet</h2><span class="pill">Planned</span></div>
+    <p>Hunt Passes are ready for 1.6.2 first. Other versions get theirs through a server-file update, with no new launcher needed.</p>
+  </div>
+  <div id="season-body" hidden>
+    <div class="season-now">
+      <div class="season-now-text">
+        <div class="season-now-label">Playing on</div>
+        <div class="season-now-title" id="season-now-title"></div>
+        <div class="season-now-sub" id="season-now-sub"></div>
+      </div>
+      <div class="season-now-bar"><div class="bar"><div class="bar-fill" id="season-now-fill"></div></div></div>
+    </div>
+    <p class="action-note" id="season-note" aria-live="polite"></p>
+    <div class="season-filters" id="season-filters" role="group" aria-label="Show"></div>
+    <div class="season-list" id="season-list"></div>
+    <p class="small">The game's own Hunt Pass screen always says "Time Strike": 1.6.2 can only show its own pass. The levels and rewards are the pass you picked here. A few original rewards (account unlocks, loot boxes) cannot be given offline; the rewards list marks them.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Events -->
+<section class="page" id="page-events" hidden>
+  <h1 class="page-title">Events</h1>
+  <p class="lead">Dress Ramsgate up for an old event before you play. The choice is kept and applies the next time you press Play.</p>
+  <div class="season-tabs" id="event-vtabs" role="tablist"></div>
+  <div id="event-none" class="card" hidden>
+    <div class="card-head"><h2>No events for this version yet</h2><span class="pill">Planned</span></div>
+    <p>Events are ready for 1.6.2 first. Other versions get theirs through a server-file update.</p>
+  </div>
+  <div id="event-body" hidden>
+    <p class="action-note" id="event-note" aria-live="polite"></p>
+    <h2 class="list-head">Ramsgate event</h2>
+    <div class="season-list" id="event-list"></div>
+    <h2 class="list-head">Decorations</h2>
+    <div class="season-list" id="dressing-list"></div>
+    <p class="small">"Experimental" means the decorations are in the game files and switch on the same way as Springtide, but nobody has seen them in game yet. If one looks wrong or Ramsgate will not load, pick "No event" / "Time Strike" again. Frostfall's Ramsgate decorations are not in 1.6.2's files, so they cannot be offered here.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Game Rules -->
+<section class="page" id="page-rules" hidden>
+  <h1 class="page-title">Game Rules</h1>
+  <p class="lead">Play it your way: level faster or slower, get more loot, craft for free. Your picks are kept and apply the next time you press Play. They never touch your save on their own, so you can change them any time.</p>
+  <div class="gv-label">Game version</div>
+  <div class="season-tabs ver-tabs" id="rule-vtabs" role="tablist" aria-label="Version"></div>
+  <div class="ver-banner" id="rule-vbanner"></div>
+  <div id="rule-none" class="card" hidden>
+    <div class="card-head"><h2 id="rule-none-title">No Game Rules for this version yet</h2><span class="pill">Planned</span></div>
+    <p>Game Rules are ready for 1.6.2 first. Other versions get them through a server-file update.</p>
+  </div>
+  <div id="rule-body" hidden>
+    <p class="action-note" id="rule-note" aria-live="polite"></p>
+    <div class="season-list" id="rule-list"></div>
+    <div class="rule-foot"><button class="ghost" id="rule-reset">Back to the defaults</button></div>
+    <p class="small">"Experimental" means it works in the server files but has not been checked in a real hunt yet. If something looks wrong, set it back to Normal or Off. Whatever you earned while a rule was on stays earned.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Inventory -->
+<!-- ============================================================ Builds (DF-BUILDS v2, Nov 6: a loadout from the game's own gear data; never writes a save) -->
+<section class="page" id="page-builds" hidden data-i18n-skip>
+  <div class="builds-head"><div><h1 class="page-title" id="build-title">Builds</h1><p class="lead" id="build-subtitle">Put a loadout together, see the perks it adds up to, save it, share it as a code. A link from reforged.dauntless-builder.com pastes straight in.</p></div>
+    <div class="builds-toolbar"><label id="build-version-label">Version</label><select id="build-version" class="hm-select"><option value="1.14.7">1.14.7</option><option value="1.6.2">1.6.2</option></select><label id="build-character-label">Character</label><select id="build-character" class="hm-select"></select><button class="ghost" id="build-refresh">Refresh inventory</button></div></div>
+  <div class="builds-tabs"><button class="builds-tab is-active" data-build-tab="editor" id="build-tab-editor" type="button">Builder</button><button class="builds-tab" data-build-tab="catalog" id="build-tab-catalog" type="button">Catalog</button><button class="builds-tab" data-build-tab="mine" id="build-tab-mine" type="button">My builds</button></div>
+  <p id="build-message" class="builds-status" aria-live="polite"></p>
+  <p id="build-data-note" class="builds-status" hidden></p>
+  <div id="build-panel-editor">
+    <div class="builds-namerow"><input id="build-name" placeholder="Build name" maxlength="90" autocomplete="off" spellcheck="false"><input id="build-notes" placeholder="Notes (what it is for)" maxlength="280" autocomplete="off"><button class="primary-sm" id="build-save" type="button">Save build</button><button class="ghost" id="build-publish" type="button" hidden>Publish this build</button><button class="ghost" id="build-share" type="button">Copy share code</button><button class="ghost" id="build-clear" type="button">Clear</button></div>
+    <div class="builds-fill builds-import"><input id="build-import-text2" placeholder="Paste a reforged.dauntless-builder.com link (or a share code) and press Import" autocomplete="off" spellcheck="false"><button class="ghost" id="build-import2" type="button">Import</button></div>
+    <div class="builds-fill"><span class="builds-fill-label">Fill empty slots:</span><select id="build-fill-weapon" class="hm-select"></select><select id="build-fill-element" class="hm-select"></select><label class="builds-check"><input type="checkbox" id="build-allow-missing"> allow gear this character does not own</label><button class="ghost" id="build-fill" type="button">Fill</button><span id="build-fill-note" class="small"></span></div>
+    <div class="builds-loadout">
+      <div class="builds-col" id="build-col-weapon"></div>
+      <div class="builds-col" id="build-col-armour"></div>
+      <div class="builds-col builds-summary" id="build-summary"></div>
+    </div>
+  </div>
+  <div id="build-panel-catalog" hidden>
+    <div class="builds-fill"><input id="build-catalog-search" placeholder="Search gear, behemoth, element, perk" autocomplete="off" spellcheck="false"><select id="build-catalog-kind" class="hm-select"></select><label class="builds-check"><input type="checkbox" id="build-catalog-owned"> owned only</label><span id="build-catalog-count" class="small"></span></div>
+    <div id="build-catalog-list" class="builds-list"></div>
+  </div>
+  <div id="build-panel-mine" hidden>
+    <div class="builds-fill"><input id="build-import-text" placeholder="Paste a reforged.dauntless-builder.com link or a share code" autocomplete="off" spellcheck="false"><button class="ghost" id="build-import" type="button">Import</button></div>
+    <div id="build-mine-list" class="builds-list"></div>
+  </div>
+  <div class="builds-picker" id="build-picker" hidden>
+    <div class="builds-picker-box">
+      <div class="builds-picker-head"><h2 id="build-picker-title">Pick</h2><button class="ghost hm-small" id="build-picker-close" type="button">Close</button></div>
+      <div class="builds-fill"><input id="build-picker-search" placeholder="Search" autocomplete="off" spellcheck="false"><select id="build-picker-kind" class="hm-select" hidden></select></div>
+      <div id="build-picker-list" class="builds-list"></div>
+    </div>
+  </div>
+  <p class="builds-disclaimer">This page never writes to a game save. Builds are kept on this PC; a share code is text you paste anywhere.</p>
+</section>
+<section class="page" id="page-meta" hidden data-i18n-skip>
+  <div class="builds-head"><div><h1 class="page-title">Meta</h1><p class="lead">The builds the players rate highest. Vote for the ones that work, open any of them in the Builder, and post your own from the Builds page.</p></div></div>
+  <div class="builds-tabs"><button class="builds-tab" data-build-tab="meta" id="build-tab-meta" type="button">Meta</button><button class="builds-tab" data-build-tab="community" id="build-tab-community" type="button">Community</button></div>
+  <p id="build-board-message" class="builds-status" aria-live="polite"></p>
+  <div id="build-panel-meta" hidden>
+    <p class="small bld-meta-lead">The highest voted build for every weapon, picked by the players. Vote on the Community tab to change what shows here.</p>
+    <div id="build-meta-grid" class="bld-meta-grid"></div>
+  </div>
+  <div id="build-panel-community" hidden>
+    <div id="build-comm-weapons" class="bld-wstrip" role="group" aria-label="Weapon"></div>
+    <div class="builds-fill"><select id="build-comm-sort" class="hm-select"></select><select id="build-comm-weapon" class="hm-select" hidden></select><select id="build-comm-element" class="hm-select"></select><label class="builds-check"><input type="checkbox" id="build-comm-mine"> only mine</label><button class="ghost" id="build-comm-refresh" type="button">Refresh</button><span id="build-comm-count" class="small"></span></div>
+    <div id="build-comm-list" class="builds-list"></div>
+    <div class="builds-fill"><button class="ghost" id="build-comm-prev" type="button">Back</button><span id="build-comm-page" class="small"></span><button class="ghost" id="build-comm-next" type="button">More</button></div>
+  </div>
+  <p class="small">Builds are shared as share codes. Opening one never writes to a game save.</p>
+</section>
+
+<section class="page" id="page-items" hidden>
+  <h1 class="page-title">Inventory</h1>
+  <p class="lead">Add or remove currencies, tokens and keys in your save. Close the game first. A backup of your save is made every time you save here.</p>
+  <!-- DF-ITEMSLINK (Nov 17): players keep asking where the item list is -->
+  <p class="small items-link">Looking for an item's name or ID? Every item and cosmetic is listed at <a href="#" data-url="https://items.dauntlessforever.com/">items.dauntlessforever.com</a> (from the 1.6.2 game files): search by name and copy the command that adds it.</p>
+  <div class="gv-label">Game version</div>
+  <div class="season-tabs ver-tabs" id="item-vtabs" role="tablist" aria-label="Version"></div>
+  <div class="ver-banner" id="item-vbanner"></div>
+  <div id="item-none" class="card" hidden>
+    <div class="card-head"><h2 id="item-none-title">No inventory editing for this version yet</h2><span class="pill" id="item-none-pill">Planned</span></div>
+    <p id="item-none-text">The Inventory page is ready for 1.6.2 first. Other versions get it through a server-file update.</p>
+  </div>
+  <div id="item-body" hidden>
+    <div class="item-bar">
+      <label class="item-char" id="item-char-wrap" hidden>Character <select id="item-char"></select></label>
+      <p class="action-note" id="item-note" aria-live="polite" data-empty="Change a number, then save."></p>
+      <div class="item-acts"><button class="ghost" id="item-undo" disabled>Undo</button><button class="primary-sm" id="item-save" disabled>Save changes</button></div>
+    </div>
+    <div id="item-groups"></div>
+    <div id="item-gear" hidden>
+      <h2 class="list-head">Gear and cosmetics</h2>
+      <p class="small">Weapons, armour, lanterns, parts, accessories, banners, flares, dyes, emotes, titles and other cosmetics. New gear starts at level 0. Gear you have equipped can't be removed; unequip it in game first.</p>
+      <div class="item-add-row" id="gear-all-row" hidden><button class="ghost" id="gear-all-btn">Unlock all cosmetics</button><span class="small">Every dye, emote, title, skin, banner and flare in the list below, for this character.</span></div>
+      <div class="item-add-row"><input id="gear-add" list="gear-options" placeholder="Type a name or ID, e.g. Skarn's Vengeance" spellcheck="false" autocomplete="off"><button class="ghost" id="gear-add-btn">Add gear</button></div>
+      <datalist id="gear-options"></datalist>
+      <!-- DF-INV-1147: show one kind at a time (a save with every cosmetic has thousands) -->
+      <div class="item-add-row" id="gear-filter-row" hidden><label class="item-char">Show <select id="gear-filter"></select></label></div>
+      <div class="season-list gear-list" id="gear-list"></div>
+    </div>
+    <details class="item-more" id="item-more">
+      <summary>Everything else in your save <span class="n" id="item-more-n"></span></summary>
+      <div class="season-list" id="item-other"></div>
+    </details>
+    <div class="item-add">
+      <h2 class="list-head">Add another item by its ID</h2>
+      <div class="item-add-row"><input id="item-add-id" placeholder="CURRENCY_NOTES" spellcheck="false" autocomplete="off"><input id="item-add-n" type="number" min="0" value="1"><button class="ghost" id="item-add-btn">Add to the list</button></div>
+      <p class="small">IDs are the game's catalog names (capital letters, digits and _). An ID the game doesn't know does nothing in game and can be removed again here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Patch notes -->
+<section class="page" id="page-patches" hidden>
+  <h1 class="page-title">Patch notes</h1>
+  <p class="lead">What changed in the launcher and the server files. Server-file updates arrive by themselves when you start the launcher.</p>
+  <div id="patch-list" class="patch-list" data-i18n-skip></div>
+</section>
+
+<!-- ============================================================ Mods -->
+<section class="page" id="page-mods" hidden>
+  <h1 class="page-title">Mods</h1>
+  <p class="lead">Play with UE4SS mods: Lua and Blueprint mods made by the community. Turn on Modded mode, put mods in the mods folder, and pick which ones run. Changes apply the next time you press Play.</p>
+  <div class="gv-label">Game version</div>
+  <div class="season-tabs ver-tabs" id="mods-vtabs" role="tablist" aria-label="Version"></div>
+  <div class="ver-banner" id="mods-vbanner"></div>
+  <div id="mods-none" class="card" hidden>
+    <div class="card-head"><h2 id="mods-none-title">No mods for this version yet</h2><span class="pill">Planned</span></div>
+    <p id="mods-none-text">Modded mode is ready for 1.6.2 first. Other versions get it through a server-file update.</p>
+  </div>
+  <div id="mods-body" hidden>
+    <p class="action-note" id="mods-note" aria-live="polite"></p>
+    <div class="season-list">
+      <div class="season-row rule-row" id="mods-get-row">
+        <div><div class="season-name">UE4SS</div><div class="season-kind">The mod loader (RE-UE4SS, free and open source). Downloaded once, about 6 MB, into the game folder.</div></div>
+        <div class="rule-choices"><button class="primary-sm" id="mods-get">Get UE4SS</button></div>
+      </div>
+      <div class="season-row rule-row" id="mods-on-row">
+        <div><div class="season-name">Modded mode</div><div class="season-kind">Loads UE4SS in your game only, with its windows hidden. Off = the normal game, nothing loaded.</div></div>
+        <div class="rule-choices" role="group" aria-label="Modded mode"><button class="season-filter rule-choice" id="mods-off-btn">Off</button><button class="season-filter rule-choice" id="mods-on-btn">On</button></div>
+      </div>
+      <div class="season-row rule-row" id="mods-srv-row">
+        <div><div class="season-name">Also run mods on my servers</div><div class="season-kind">For mods that change gameplay. Your servers decide hunts for everyone on them, so friends who join your server play with these mods too. Other people's servers are never affected.</div></div>
+        <div class="rule-choices" role="group" aria-label="Server mods"><button class="season-filter rule-choice" id="mods-srv-off">Off</button><button class="season-filter rule-choice" id="mods-srv-on">On</button></div>
+      </div>
+    </div>
+    <div class="rule-foot"><button class="ghost" id="mods-folder">Open the mods folder</button></div>
+    <div id="cmods" hidden>
+      <h2 class="list-head">From the mods page</h2>
+      <p class="small">Reviewed mods from mods.dauntlessforever.com. Every line of each one is on that page: press Read the code before you install. The launcher checks each mod's fingerprint and writes nothing if it does not match.</p>
+      <div class="season-list" id="cmods-list"></div>
+    </div>
+    <h2 class="list-head">Your mods</h2>
+    <div class="season-list" id="mods-list"></div>
+    <p class="small">Put each mod's folder inside the mods folder (it has a Scripts folder or a dlls folder in it), then switch it on here. Mods are never deleted by the launcher. Your mods only change your own game; a joiner's mods never change your server or anyone's save. Mods are made by other people: only use ones you trust.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Settings -->
+<section class="page" id="page-settings" hidden>
+  <h1 class="page-title">Settings</h1>
+  <div class="settings">
+    <div class="setting"><div><div class="setting-name">Player name</div><div class="setting-sub"><span id="set-name"></span>, used in every version and on the Friends page</div></div><button class="ghost" id="set-name-change">Change</button></div>
+    <div class="setting" id="set-acct-row"><div style="min-width: 0"><div class="setting-name">Friends account</div><div class="setting-sub" id="set-acct" style="word-break: normal">Checking...</div><div class="setting-sub" id="set-acct-report" data-i18n-skip hidden style="word-break: normal; white-space: pre-line; font-family: Consolas, monospace; font-size: 12px; margin-top: 8px"></div></div><span style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0"><button class="ghost" id="set-acct-check">Check connection</button><button class="ghost" id="set-acct-copy" hidden>Copy report</button><button class="ghost" id="set-acct-reset">Reset account</button></span></div>
+    <!-- DF-LINK (Nov 24): Discord link, move code, get the account back (renderer/account.js). Hidden until the Friends service has the routes. -->
+    <div class="setting" id="set-link-row" hidden><div style="min-width: 0"><div class="setting-name">Discord and moving PCs</div><div class="setting-sub" id="set-link" style="word-break: normal"></div><div class="setting-sub" id="set-link-note" aria-live="polite" style="word-break: normal"></div></div><span style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0"><button class="ghost" id="set-link-discord">Link Discord</button><button class="ghost" id="set-link-move">Move to another PC</button><button class="ghost" id="set-link-back">Get my account back</button><button class="ghost" id="set-link-others" hidden>Sign out my other PCs</button></span></div>
+    <div class="setting" id="set-bak-row"><div style="min-width: 0"><div class="setting-name">Back up and restore</div><div class="setting-sub" style="word-break: normal">Copy your saves and your account to a USB stick or another PC, or bring a backup back.</div></div><span style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0"><button class="ghost" id="set-bak-make">Back up my saves</button><button class="ghost" id="set-bak-restore">Restore from a backup</button></span></div>
+    <div class="setting" id="set-fv-row"><div style="min-width: 0"><div class="setting-name">Forever server</div><div class="setting-sub" id="set-fv" style="word-break: normal">Not checked yet.</div><div class="setting-sub" id="set-fv-report" data-i18n-skip hidden style="word-break: normal; white-space: pre-line; font-family: Consolas, monospace; font-size: 12px; margin-top: 8px"></div></div><button class="ghost" id="set-fv-check">Check Forever</button></div>
+    <div class="setting"><div><div class="setting-name">Downloaded games go to</div><div class="setting-sub" id="set-games"></div></div><button class="ghost" id="set-games-pick">Change folder</button></div>
+    <div class="setting"><div><div class="setting-name">Launcher data (saves, settings, logs)</div><div class="setting-sub" id="set-data"></div></div><button class="ghost" id="set-data-open">Open folder</button></div>
+    <div class="setting"><div><div class="setting-name">Node.js</div><div class="setting-sub" id="set-node"></div></div></div>
+    <div class="setting"><div><div class="setting-name">Download tool</div><div class="setting-sub" id="set-tool"></div></div></div>
+    <div class="setting"><div><div class="setting-name">Server files</div><div class="setting-sub" id="set-pkgs"></div></div><button class="ghost" id="set-pkgs-check">Check for updates</button></div>
+    <div class="setting"><div><div class="setting-name">Keep my server files</div><div class="setting-sub" id="set-keep-sub" style="word-break: normal">For modders: the launcher stops updating or replacing the installed server files (backend, tools, paks), so your own changes stay. Turn it off to get the latest server files again.</div></div><button class="ghost" id="set-keep">Turn on</button></div>
+    <div class="setting"><div><div class="setting-name">Offline Forever mode</div><div class="setting-sub" id="set-offline-sub">Play only on this PC: no Friends page, nobody sees you online, no hosting or joining. Server-file updates still come in.</div></div><button class="ghost" id="set-offline">Turn on</button></div>
+    <div class="setting"><div><div class="setting-name">Background</div><div class="setting-sub">Aurora and snow behind the pages. Paused while a game is running.</div></div><button class="ghost" id="set-sky">Turn off</button></div>
+    <div class="setting" id="set-ui-lang-row"><div><div class="setting-name">Launcher language</div><div class="setting-sub" id="set-ui-lang-sub" style="word-break: normal">The language of the launcher's own pages and messages. The game's text has its own setting (Game language).</div></div><select class="hm-select" id="set-ui-lang" data-i18n-skip style="max-width: 260px"></select></div>
+    <div class="setting" id="set-lang-row" hidden><div><div class="setting-name">Game language</div><div class="setting-sub" id="set-lang-sub" style="word-break: normal">The language of the game's text and voices. Windows and the launcher stay as they are. Changes at the next game start.</div></div><select class="hm-select" id="set-lang" data-i18n-skip style="max-width: 260px"></select></div>
+    <div class="setting" id="set-menu-row" hidden><div><div class="setting-name">Main menu background in the game (<span id="set-menu-ver">1.6.2</span>)</div><div class="setting-sub" id="set-menu-sub" style="word-break: normal">The art behind the game's start and login screen, from any Hunt Pass season. Changes at the next game start.</div><img id="set-menu-preview" alt="Your main menu picture" hidden style="display: block; width: 256px; height: 128px; object-fit: cover; margin-top: 8px; border-radius: 6px; border: 1px solid var(--line-2)"></div><span style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0"><select class="hm-select" id="set-menu" style="max-width: 260px"></select><button class="ghost" id="set-menu-pick" hidden>Choose picture</button></span></div>
+    <div class="setting"><div style="min-width: 0"><div class="setting-name">What you are running</div><div class="setting-sub" id="set-files" style="word-break: normal; white-space: pre-line; font-family: Consolas, monospace; font-size: 12px">Checking...</div></div><button class="ghost" id="set-files-copy">Copy</button></div>
+    <div class="setting"><div><div class="setting-name">Launcher</div><div class="setting-sub"><span id="set-ver"></span> <span id="set-launcher"></span></div></div></div>
+  </div>
+  <p class="small">Each version keeps its own save, settings and logs in the launcher data folder. Nothing is written into your Windows Dauntless settings. Uninstalling the launcher does not delete that folder.</p>
+</section>
+
+<!-- ============================================================ Slayer copy -->
+<section class="page" id="page-slayer" hidden>
+  <h1 class="page-title">Slayer copy</h1>
+  <p class="lead">Take your Slayer from one version of Dauntless to another. It is a copy, never a move: the version you copy from is only read, and nothing you already have in the other one is lowered. Run it again any time to bring the other version up to date.</p>
+  <div class="sc-panel">
+    <div class="sc-pair">
+      <div class="sc-ver"><div class="sc-ver-head"><span class="sc-ver-id">1.6.2</span><span class="sc-ver-name" id="sc-name-162"></span></div><div class="sc-ver-sub" id="sc-162">Checking...</div><dl class="sc-stats" id="sc-stats-162" hidden></dl></div>
+      <div class="sc-arrows" aria-hidden="true"><svg viewBox="0 0 48 32" width="44" height="30"><path d="M6 11h34M33 5l7 6-7 6M42 21H8M15 15l-7 6 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <div class="sc-ver"><div class="sc-ver-head"><span class="sc-ver-id">1.14.7</span><span class="sc-ver-name" id="sc-name-1147"></span></div><div class="sc-ver-sub" id="sc-1147">Checking...</div><dl class="sc-stats" id="sc-stats-1147" hidden></dl></div>
+      <button class="primary sc-go sc-go-l" id="sc-from">Copy 1.6.2 into 1.14.7</button>
+      <button class="ghost sc-go sc-go-r" id="sc-to">Copy 1.14.7 into 1.6.2</button>
+    </div>
+    <p class="sc-hint">You see a preview of every change first. Nothing is copied until you confirm.</p>
+    <p class="action-note" id="sc-note" aria-live="polite"></p>
+  </div>
+  <div class="sc-grid">
+    <div class="sc-col"><h2>Comes along</h2><ul class="sc-list sc-yes">
+      <li>Weapons, armour, lanterns and cosmetics</li>
+      <li>Dyes, transmogs, emotes, banners and titles</li>
+      <li>Currencies, materials, potions and cells (the higher count wins)</li>
+      <li>Weapon levels, converted between the versions</li>
+      <li>Reforges (Sparkforge)</li>
+      <li>Quests and story progress, merged step by step</li>
+      <li>Slayer's Path nodes</li>
+    </ul></div>
+    <div class="sc-col"><h2>Stays per version</h2><ul class="sc-list sc-no">
+      <li>Hunt Pass</li>
+      <li>Loadouts and gear levels</li>
+      <li>Cells slotted in gear</li>
+      <li>Appearance</li>
+    </ul></div>
+  </div>
+  <p class="sc-info">Anything the other version does not have yet is parked in its save and listed after the copy. It is never lost: it also stays in the version it came from.</p>
+  <pre class="sc-out" id="sc-out" hidden data-i18n-skip></pre>
+</section>
+<!-- ============================================================ Credits -->
+<section class="page" id="page-credits" hidden>
+  <h1 class="page-title">Credits</h1>
+  <p class="lead" id="credits-intro"></p>
+  <div id="credits-sections"></div>
+  <div class="credits-section" id="supporters-section" hidden>
+    <h2>Supporters</h2>
+    <p class="small" id="supporters-intro"></p>
+    <div class="supporters" id="supporters-list" data-i18n-skip></div>
+    <p class="small" id="supporters-anon" hidden></p>
+    <p class="small"><a href="#" id="lnk-patreon-2" data-url="" hidden>Support on Patreon</a></p>
+  </div>
+</section>
+
+<!-- ============================================================ Help -->
+<section class="page" id="page-help" hidden>
+  <h1 class="page-title">Send my logs</h1>
+  <p class="lead">Something went wrong? Send your logs to the Dauntless Forever team. Your PC name and Windows user name are blanked out before anything leaves this PC.</p>
+  <div class="card">
+    <div class="hm-inline"><button class="primary-sm" id="help-report">Send my logs to the Dauntless Forever team</button></div>
+    <p class="small">The same as More, then L, on the Play page. Say what happened and roughly when; the logs of the version you have selected go with it.</p>
+  </div>
+  <h2 class="h2">Quick answers</h2>
+  <ul class="help-list">
+    <li>Stuck, or "a Dauntless process is running": press "Stop everything", then Play again.</li>
+    <li>"The game folder is missing files": the game was repaired or updated. Press More, then B (Run set-up again); it only fixes what is missing.</li>
+    <li>If Windows asks whether Node.js or Dauntless may use the network, click Cancel. Everything stays on your PC.</li>
+    <li>Windows SmartScreen on first start: "More info" then "Run anyway". The launcher is not signed; signing costs money the project does not spend.</li>
+  </ul>
+  <p class="small">Fan project, solo play, unofficial. Built on <a href="#" data-url="https://github.com/SyST3MDeV/Undaunted">Undaunted</a> (AGPL-3.0). Download tool: <a href="#" data-url="https://github.com/meszmate/manifest">meszmate/manifest</a> (MIT). Dauntless belongs to its owners; this includes no game files.</p>
+</section>
+</main>
+<!-- ============================================================ Friends panel (friends.js, voice.js) -->
+<aside class="fp" id="fp" aria-label="Friends" hidden>
+  <div class="fp-rail">
+    <button class="fp-rail-btn" id="fp-open" title="Friends"><span class="ic-friends fp-rail-ico" aria-hidden="true"></span><span class="fp-rail-count" id="fp-rail-count"></span></button>
+    <span class="fp-rail-req" id="fp-rail-req" hidden title="Friend requests"></span>
+    <span class="fp-rail-chat" id="fp-rail-chat" hidden title="Unread messages"></span>
+    <span class="fp-rail-voice" id="fp-rail-voice" hidden title="In voice"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+  </div>
+  <div class="fp-body" id="fp-body">
+    <div class="fp-head">
+      <h2>Friends</h2>
+      <span class="fp-online" id="fp-online"></span>
+      <button class="fp-fold" id="fp-fold" title="Fold the panel" aria-label="Fold the panel"><span class="chev" aria-hidden="true"></span></button>
+    </div>
+    <div class="fp-connecting" id="fr-signup" hidden><p id="fr-signup-text">Signing you in...</p></div>
+    <div class="fp-main" id="fr-main" hidden>
+      <div class="fp-me">Signed in as <span class="fr-me" id="fr-me"></span><span class="fr-code" id="fr-code" title="Your friend code: give it to friends if someone else has the same name"></span><button class="fr-link" id="fr-rename">change name</button></div>
+      <div class="fp-add"><input id="fr-addname" class="fr-input" maxlength="26" placeholder="Add a friend (name or name#1234)" autocomplete="off" spellcheck="false"><button class="fp-add-btn" id="fr-add" title="Send a friend request" aria-label="Send a friend request"><span aria-hidden="true">+</span></button></div>
+      <p class="fp-note" id="fr-note" aria-live="polite"></p>
+      <div class="fp-hosting" id="fp-hosting" hidden></div>
+      <div class="fp-scroll" id="fp-scroll"></div>
+      <div class="fp-foot"><button class="fr-link" id="fp-manage">Manage friends</button></div>
+      <!-- DF-CHAT: one conversation, shown instead of the list -->
+      <div class="fp-chat" id="fp-chat" hidden>
+        <div class="fp-chat-head"><button class="fp-chat-back" id="fp-chat-back" title="Back to the list" aria-label="Back to the list"><span class="chev back" aria-hidden="true"></span></button><span class="fr-name" id="fp-chat-name"></span><span class="fp-sub" id="fp-chat-sub"></span></div>
+        <div class="fp-chat-log" id="fp-chat-log" aria-live="polite"></div>
+        <p class="fp-note" id="fp-chat-note"></p>
+        <div class="fp-chat-send"><textarea id="fp-chat-text" class="fr-input" rows="2" maxlength="500" placeholder="Write a message (Enter sends)"></textarea><button class="fp-chat-btn" id="fp-chat-btn" title="Send" aria-label="Send">Send</button></div>
+      </div>
+    </div>
+    <div class="fp-voice" id="vc-card">
+      <div class="vc-bar">
+        <span class="vc-mic" id="vc-mic"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <div class="vc-bar-text"><div class="vc-title" id="vc-title">Voice</div><div class="vc-status" id="vc-status"></div></div>
+        <button class="primary-sm" id="vc-join-bar" hidden title="Join the voice room of the game or world you are in">Join voice</button>
+        <button class="vc-icon-btn" id="vc-leave-bar" hidden title="Leave voice">Leave</button>
+        <button class="vc-icon-btn" id="vc-mute" hidden title="Mute your microphone">Mute</button>
+        <button class="vc-icon-btn vc-gear" id="vc-gear" title="Voice settings" aria-label="Voice settings" aria-expanded="false"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M6.7 1.5h2.6l.4 1.8 1.2.7 1.8-.6 1.3 2.2-1.4 1.3v1.4l1.4 1.3-1.3 2.2-1.8-.6-1.2.7-.4 1.8H6.7l-.4-1.8-1.2-.7-1.8.6-1.3-2.2 1.4-1.3V7.6L2 6.3l1.3-2.2 1.8.6 1.2-.7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+      </div>
+      <dialog class="vc-pop" id="vc-pop">
+        <div class="vc-pop-head"><h2 class="vc-pop-title">Voice settings</h2><span class="vc-actions"><button class="ghost fr-small" id="vc-leave" hidden>Leave voice</button><button class="primary-sm" id="vc-join" hidden>Join voice</button></span></div>
+        <div class="vc-people" id="vc-people" hidden></div>
+        <p class="action-note" id="vc-note" aria-live="polite"></p>
+        <div class="vc-set" id="vc-ptt-row">
+          <label class="vc-radio"><input type="radio" name="vc-mode" id="vc-mode-ptt"> Push to talk</label>
+          <span class="vc-keyrow"><span class="vc-key" id="vc-key">not set</span><button class="ghost fr-small" id="vc-setkey">Set key</button><button class="fr-link" id="vc-clearkey">clear</button></span>
+        </div>
+        <div class="vc-set" id="vc-vad-row">
+          <label class="vc-radio"><input type="radio" name="vc-mode" id="vc-mode-vad"> When I speak</label>
+          <div class="vc-level" title="Your microphone level. You are heard while it is right of the line."><div class="vc-meter" id="vc-meter"></div><div class="vc-line" id="vc-line"></div></div>
+          <label class="vc-sens">Sensitivity <input type="range" id="vc-sens" min="0" max="100"></label>
+        </div>
+        <div class="vc-set"><label class="vc-field">Microphone <select id="vc-input" class="fr-input vc-select"></select></label></div>
+        <div class="vc-set"><label class="vc-radio"><input type="checkbox" id="vc-auto"> Join voice by itself in friends' games (off by default; never in games open to everyone or Forever worlds)</label></div>
+        <p class="small">Push to talk works while you are in the game; the game still sees the key, so pick one it does not use (mouse 4 or 5 work well).</p>
+        <div class="dlg-actions"><button class="ghost" id="vc-close">Done</button></div>
+      </dialog>
+    </div>
+  </div>
+</aside>
+</div>
+
+<dialog id="dlg-readme" class="wide">
+  <h2 id="readme-title">README</h2>
+  <pre class="readme" id="readme-body" data-i18n-skip></pre>
+  <form method="dialog"><button class="ghost">Close</button></form>
+</dialog>
+
+<dialog id="dlg-season" class="wide">
+  <h2 id="season-doc-title">Rewards</h2>
+  <div class="season-doc" id="season-doc-body" data-i18n-skip></div>
+  <form method="dialog"><button class="ghost">Close</button></form>
+</dialog>
+
+<dialog id="dlg-report">
+  <h2 id="report-title">Send my logs</h2>
+  <p id="report-text">Sends this version's logs to the Dauntless Forever team with your name and what happened. Your PC name and Windows user name are blanked out in them.</p>
+  <label class="report-label" for="report-name">Your name (so we know who to answer)</label>
+  <div class="fr-line"><input id="report-name" class="fr-input" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Your name"></div>
+  <!-- DF-REPORTDISCORD (Nov 16): optional, so the team can find the player on Discord -->
+  <label class="report-label" for="report-discord">Discord name (optional, so we can answer you there)</label>
+  <div class="fr-line"><input id="report-discord" class="fr-input" maxlength="40" autocomplete="off" spellcheck="false" placeholder="yourname"></div>
+  <label class="report-label" for="report-reason">What happened?</label>
+  <textarea id="report-reason" class="fr-input report-reason" maxlength="2000" rows="5" placeholder="For example: the game froze when I opened crafting, after about 10 minutes of playing"></textarea>
+  <p class="action-note" id="report-msg" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="ghost" id="report-cancel">Cancel</button>
+    <button class="primary small-btn" id="report-send">Send</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-name">
+  <h2 id="name-title">Your player name</h2>
+  <p id="name-text"></p>
+  <div class="fr-line"><input id="name-input" class="fr-input" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name"></div>
+  <p class="action-note err" id="name-err" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="ghost" id="name-cancel">Cancel</button>
+    <button class="primary small-btn" id="name-save">Continue</button>
+  </div>
+</dialog>
+
+<!-- DF-LINK: one box for every step of link, move and recover (renderer/account.js fills it) -->
+<dialog id="dlg-link">
+  <h2 id="link-title"></h2>
+  <p id="link-text"></p>
+  <div id="link-code-box" class="link-code-box" hidden>
+    <div class="link-acct" id="link-acct" data-i18n-skip></div>
+    <div class="link-code" id="link-code" data-i18n-skip></div>
+    <div class="setting-sub" id="link-left"></div>
+  </div>
+  <div id="link-form" hidden>
+    <label class="report-label" for="link-in-acct">Account name with its number, like slayer77#1234</label>
+    <div class="fr-line"><input id="link-in-acct" class="fr-input" maxlength="30" autocomplete="off" spellcheck="false" data-i18n-skip></div>
+    <label class="report-label" for="link-in-code">The 6-digit code the old PC shows</label>
+    <div class="fr-line"><input id="link-in-code" class="fr-input" maxlength="7" inputmode="numeric" autocomplete="off" spellcheck="false" data-i18n-skip></div>
+  </div>
+  <p class="action-note" id="link-msg" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="ghost" id="link-cancel">Close</button>
+    <button class="ghost" id="link-b1" hidden></button>
+    <button class="primary small-btn" id="link-ok" hidden></button>
+  </div>
+</dialog>
+
+<dialog id="dlg-bak">
+  <h2 id="bak-title"></h2>
+  <p id="bak-text"></p>
+  <div id="bak-body"></div>
+  <p class="action-note" id="bak-msg" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="ghost" id="bak-cancel">Close</button>
+    <button class="primary small-btn" id="bak-ok" hidden></button>
+  </div>
+</dialog>
+
+<dialog id="dlg-confirm">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="dlg-actions">
+    <button class="ghost" id="confirm-no">Cancel</button>
+    <button class="primary small-btn" id="confirm-yes">Continue</button>
+  </div>
+</dialog>
+
+<script src="i18n-es.js"></script>
+<script src="i18n-fr.js"></script>
+<script src="i18n-de.js"></script>
+<script src="i18n.js"></script>
+<script src="sky.js"></script>
+<script src="fh-banner.js"></script>
+<script src="app.js"></script>
+<script src="friends.js"></script>
+<script src="voice.js"></script>
+<script src="player.js"></script>
+<script src="account.js"></script>
+<script src="backup.js"></script>
+<script src="hostmode.js"></script>
+<script src="forever.js"></script>
+<script src="builds-data-1147.js"></script>
+<script src="builds-data-162.js"></script>
+<script src="builds-perkranks-1147.js"></script>
+<script src="builds-dbnames.js"></script>
+<script src="builds.js"></script>
+</body>
+</html>

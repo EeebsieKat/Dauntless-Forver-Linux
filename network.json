@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "note": "Where the Dauntless Forever online services are. Edit and push; open launchers pick it up within 10 minutes. To switch online play off for everyone (server down): set online.enabled to false and write a message. To add a region: add a relay (another VPS running the relay); hosts use the one they reach fastest. Keep 'relay' as the main one for older launchers.",
+  "online": {
+    "enabled": true,
+    "message": ""
+  },
+  "relays": [
+    {
+      "id": "us",
+      "name": "US Central",
+      "host": "209.145.57.41",
+      "controlPort": 7000
+    },
+    {
+      "id": "eu",
+      "name": "EU (London)",
+      "host": "94.72.96.110",
+      "controlPort": 7000
+    },
+    {
+      "id": "au",
+      "name": "Australia",
+      "host": "46.250.241.191",
+      "controlPort": 7000
+    },
+    {
+      "id": "lon",
+      "name": "UK (London)",
+      "host": "192.248.174.69",
+      "controlPort": 7000
+    },
+    {
+      "id": "fra",
+      "name": "EU (Frankfurt)",
+      "host": "45.77.53.253",
+      "controlPort": 7000
+    },
+    {
+      "id": "jp",
+      "name": "Japan",
+      "host": "13.140.77.204",
+      "controlPort": 7000
+    },
+    {
+      "id": "sao",
+      "name": "South America (Sao Paulo)",
+      "host": "216.128.172.212",
+      "controlPort": 7000
+    },
+    {
+      "id": "jnb",
+      "name": "Africa (Johannesburg)",
+      "host": "139.84.243.206",
+      "controlPort": 7000
+    },
+    {
+      "id": "del",
+      "name": "India (Delhi)",
+      "host": "139.84.168.72",
+      "controlPort": 7000
+    },
+    {
+      "id": "sgp",
+      "name": "Asia (Singapore)",
+      "host": "45.77.173.196",
+      "controlPort": 7000
+    }
+  ],
+  "relay": {
+    "host": "209.145.57.41",
+    "controlPort": 7000
+  },
+  "social": {
+    "url": "https://api.dauntlessforever.com"
+  },
+  "director": {
+    "url": "http://13.140.234.113:7080",
+    "secure": "https://director.dauntlessforever.com"
+  },
+  "forever25": {
+    "director": "http://209.145.57.41:28811"
+  }
+}

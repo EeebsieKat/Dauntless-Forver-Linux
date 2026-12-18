@@ -1,0 +1,129 @@
+{
+  "name": "dauntless-forever-launcher",
+  "productName": "Dauntless Forever",
+  "version": "0.5.0-linux.1",
+  "description": "Pick a Dauntless version, download it from Epic's own servers, set it up and play it offline.",
+  "main": "src/boot.js",
+  "author": "Addison2k",
+  "license": "AGPL-3.0",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "DL_MOCK=1 electron .",
+    "predist": "node tools/check-ascii.js && node tools/check-private.js && powershell -NoProfile -ExecutionPolicy Bypass -File tools/fetch-node.ps1",
+    "predist:dir": "node tools/check-ascii.js && node tools/check-private.js && powershell -NoProfile -ExecutionPolicy Bypass -File tools/fetch-node.ps1",
+    "dist": "electron-builder --win --x64",
+    "dist:dir": "electron-builder --win --x64 --dir",
+    "predist:linux": "node tools/check-ascii.js && DF_PRIVATE_SKIP=1 node tools/check-private.js && node tools/fetch-node.js",
+    "dist:linux": "electron-builder --linux --x64",
+    "dist:linux:dir": "electron-builder --linux --x64 --dir"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.addison2k.dauntless-forever",
+    "productName": "Dauntless Forever",
+    "artifactName": "DauntlessForever-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "!src/**/*.before-*",
+      "!src/**/*.dfnew",
+      "package.json",
+      "resources/credits.json",
+      "resources/community.json",
+      "resources/patchnotes.json",
+      "supporters.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/versions",
+        "to": "versions"
+      },
+      {
+        "from": "resources/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "resources/tools",
+        "to": "tools"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "resources/credits.json",
+        "to": "credits.json"
+      },
+      {
+        "from": "resources/community.json",
+        "to": "community.json"
+      },
+      {
+        "from": "supporters.json",
+        "to": "supporters.json"
+      },
+      {
+        "from": "resources/patchnotes.json",
+        "to": "patchnotes.json"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "synopsis": "Play Dauntless Forever (offline preservation project)",
+      "description": "Pick a Dauntless version, download it from Epic's own servers, set it up and play it offline. Linux port: the game runs through Wine, everything else natively.",
+      "maintainer": "Dauntless Forever Linux port (unofficial) <dauntlessforever-linux@users.noreply.github.com>"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Dauntless Forever"
+    },
+    "publish": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/addison2k/DauntlessForever"
+  }
+}

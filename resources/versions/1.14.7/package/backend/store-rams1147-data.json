@@ -1,0 +1,578 @@
+{
+ "note": "Rams store (DF-STORE-RAMS-1147). Every price is in Rams (CURRENCY_NOTES). Prices follow the Dauntless Revived table (dyes 5,000; weapons 2,500; armour, banners and lanterns 750; sigils and flares 250); emotes are not in that table (1,000 here). Change any number here; the backend reads this file at start.",
+ "labelCurrencyId": "id_currency_event_01",
+ "labelCurrencyNote": "The 1.14.7 client only draws prices in platinum, cell dust, steel marks, gilded marks and event_01 (id_currency_notes shows as platinum -1). Offers are labelled with this id, the store balance reports the player's Rams under it, and every purchase is charged in Rams. displayDescription always says the price in Rams.",
+ "labelTests": [],
+ "labelTestsNote": "Label test only: one tile labelled with cell dust, to compare with the event_01 tiles in game. Empty this list when the label is decided.",
+ "offerIdPrefix": "sku_",
+ "offerIdPrefixNote": "Offer id = this + lowercase catalog id. sku_ is the client's own store picture key (UI/Store/StoreItemsTable), so items that have a store picture show it.",
+ "onlyWithPicture": true,
+ "onlyWithPictureNote": "true: only items with a store picture (store-rams1147-pictures.json) are sold; false: every item, default tile for the rest.",
+ "itemTags": [
+  {
+   "idPattern": "^WP_AC_",
+   "tags": [
+    "skin_weapon_ac"
+   ]
+  },
+  {
+   "idPattern": "^WP_EB_",
+   "tags": [
+    "skin_weapon_eb"
+   ]
+  },
+  {
+   "idPattern": "^WP_DP_",
+   "tags": [
+    "skin_weapon_dp"
+   ]
+  },
+  {
+   "idPattern": "^WP_IH_",
+   "tags": [
+    "skin_weapon_ih"
+   ]
+  },
+  {
+   "idPattern": "^WP_GA_",
+   "tags": [
+    "skin_weapon_ga"
+   ]
+  },
+  {
+   "idPattern": "^WP_MS_",
+   "tags": [
+    "skin_weapon_ms"
+   ]
+  },
+  {
+   "idPattern": "^WP_CB_",
+   "tags": [
+    "skin_weapon_cb"
+   ]
+  },
+  {
+   "idPattern": "^BNC_FABRIC_",
+   "tags": [
+    "personality_fabric"
+   ]
+  },
+  {
+   "idPattern": "^BNC_(MESH|STANDARD|ANIMATION|VFX)_",
+   "tags": [
+    "personality_standard"
+   ]
+  }
+ ],
+ "itemTagsNote": "Store tabs: the client shows an offer under a tab when its tags hold that tab's tag (UI/Store/store_view_model). Category tags below carry the rest: dye_armour, skin_armour, skin_lantern, social_emote, personality_flaresigil, cells_fusion, supplies_supplies.",
+ "includeUnnamed": false,
+ "includeUnnamedNote": "Items whose catalog name is only their id (no English name in catalog-1147.json) are left out unless this is true.",
+ "excludeIds": [
+  "DYE_RESTRICTED_ORANGE04_GLOWING_DURABLE",
+  "BNC_VFX_001",
+  "LT_TEST",
+  "QI_BASIC_FLARE_DURABLE",
+  "AR_KAT_ARMS",
+  "AR_KAT_CHEST",
+  "AR_KAT_HELM",
+  "AR_KAT_LEGS",
+  "DYE_HP14A_RANGER_03_DURABLE"
+ ],
+ "excludeIdPatterns": [
+  "^GD_FRAME_",
+  "^MP_PUFFLEHOP_",
+  "_TEST(_|$)",
+  "^AR_UNEQUIPPED",
+  "^TY_GIFT_",
+  "^TITLE_(FOUNDER_|PARTNER|TRANSLATOR_|TWITCHPRIME_|RAMSGUARD_SUPPORTER_|10B_COMMUNITY|TEAMCAPTAIN)"
+ ],
+ "excludeIdPatternsNote": "The TITLE_ line keeps titles that were given for something (founders, partners, translators, Twitch Prime, Ramsguard supporters, community, team captain) out of the shop. Remove a name from it to sell that title too.",
+ "excludeNamePatterns": [
+  "^~DNT~",
+  "\\btest\\b",
+  "^Unequipped$"
+ ],
+ "categories": [
+  {
+   "key": "dye",
+   "name": "Dye",
+   "source": "^dyes_item_catalog\\.uasset$",
+   "idPattern": "^DYE_",
+   "price": 5000,
+   "tags": [
+    "webstore",
+    "store_tab_style",
+    "dyes",
+    "dye_armour",
+    "cat_item_armour_dye"
+   ]
+  },
+  {
+   "key": "armour",
+   "name": "Armour transmog",
+   "source": "^armour_cosmetic_catalog\\.uasset$",
+   "idPattern": "^AR_",
+   "price": 750,
+   "tags": [
+    "webstore",
+    "store_tab_style",
+    "cat_item_armour_transmog",
+    "cat_item_armour",
+    "skin_armour"
+   ]
+  },
+  {
+   "key": "weapon",
+   "name": "Weapon transmog",
+   "source": "^weapon_[a-z]+_cosmetic_catalog\\.uasset$",
+   "idPattern": "^WP_",
+   "price": 2500,
+   "tags": [
+    "webstore",
+    "store_tab_style",
+    "store_tab_weapons",
+    "cat_item_weapon_skin"
+   ]
+  },
+  {
+   "key": "emote",
+   "name": "Emote",
+   "source": "^emotes_catalog\\.uasset$",
+   "idPattern": "^EM_",
+   "price": 25000,
+   "tags": [
+    "webstore",
+    "store_tab_style",
+    "cat_item_emote",
+    "social_emote"
+   ]
+  },
+  {
+   "key": "lantern",
+   "name": "Lantern",
+   "source": "^lantern_cosmetic_catalog\\.uasset$",
+   "idPattern": "^LT_",
+   "price": 750,
+   "tags": [
+    "webstore",
+    "store_tab_hunting",
+    "cat_item_lantern_skin",
+    "cat_item_lantern",
+    "skin_lantern"
+   ]
+  },
+  {
+   "key": "flare",
+   "name": "Flare",
+   "source": "^flare_catalog\\.uasset$",
+   "idPattern": "^QI_FLARE_",
+   "price": 250,
+   "tags": [
+    "webstore",
+    "store_tab_hunting",
+    "cat_item_flare",
+    "personality_flaresigil"
+   ]
+  },
+  {
+   "key": "banner",
+   "name": "Banner",
+   "source": "^banner_customization_catalog\\.uasset$",
+   "idPattern": "^BNC_(FABRIC|MESH|STANDARD|ANIMATION|VFX)_",
+   "price": 750,
+   "tags": [
+    "webstore",
+    "store_tab_hunting",
+    "cat_item_banner"
+   ]
+  },
+  {
+   "key": "sigil",
+   "name": "Sigil",
+   "source": "^banner_customization_catalog\\.uasset$",
+   "idPattern": "^BNC_SIGIL_",
+   "price": 250,
+   "tags": [
+    "webstore",
+    "store_tab_hunting",
+    "cat_item_banner_sigil",
+    "cat_item_banner",
+    "personality_flaresigil"
+   ]
+  },
+  {
+   "key": "title",
+   "name": "Title",
+   "source": "^title_catalog\\.uasset$",
+   "idPattern": "^TITLE_",
+   "price": 500,
+   "tags": [
+    "webstore",
+    "personality_character",
+    "cat_item_title"
+   ]
+  },
+  {
+   "key": "emoji",
+   "name": "Emoji",
+   "source": "^emojis_catalog\\.uasset$",
+   "idPattern": "^EJ_",
+   "price": 250,
+   "tags": [
+    "webstore",
+    "social_emojis",
+    "cat_item_emoji"
+   ]
+  },
+  {
+   "key": "facehair",
+   "name": "Facial hair",
+   "source": "^character_creator_catalog\\.uasset$",
+   "idPattern": "^CC_FACEHAIR_",
+   "price": 750,
+   "tags": [
+    "webstore",
+    "personality_character",
+    "cat_item_hair_style"
+   ]
+  },
+  {
+   "key": "toy",
+   "name": "Toy",
+   "source": "^toys_catalog\\.uasset$",
+   "idPattern": "^TY_",
+   "price": 250,
+   "tags": [
+    "webstore",
+    "personality_flaresigil",
+    "cat_item_toy"
+   ]
+  }
+ ],
+ "extraOffers": [
+  {
+   "sku": "storerams1147_fusion_slot_2",
+   "name": "Middleman Fusion Slot 2",
+   "description": "Permanently unlock this additional cell fusion slot.",
+   "price": 5000,
+   "tags": [
+    "exchange_vendor_slot_2",
+    "webstore",
+    "cells_fusion"
+   ],
+   "entitlement": "exchange_slot_2"
+  },
+  {
+   "sku": "storerams1147_fusion_slot_3",
+   "name": "Middleman Fusion Slot 3",
+   "description": "Permanently unlock this additional cell fusion slot.",
+   "price": 10000,
+   "tags": [
+    "exchange_vendor_slot_3",
+    "webstore",
+    "cells_fusion"
+   ],
+   "entitlement": "exchange_slot_3"
+  },
+  {
+   "sku": "storerams1147_patrol_keys_5",
+   "name": "5 Patrol Keys",
+   "description": "Five Patrol Keys.",
+   "price": 1000,
+   "repeatable": true,
+   "tags": [
+    "webstore",
+    "supplies_supplies",
+    "store_tab_supplies"
+   ],
+   "items": [
+    {
+     "catalogId": "TOKEN_DAILY_PATROL_BONUS_PURCHASED",
+     "quantity": 5,
+     "kind": "stack"
+    }
+   ]
+  },
+  {
+   "sku": "storerams1147_premium_bounty_tokens_5",
+   "name": "5 Premium Bounty Tokens",
+   "description": "Five Premium Bounty Tokens.",
+   "price": 1500,
+   "repeatable": true,
+   "tags": [
+    "webstore",
+    "supplies_supplies",
+    "store_tab_supplies"
+   ],
+   "items": [
+    {
+     "catalogId": "TOKEN_BOUNTY_DRAFT_PREMIUM",
+     "quantity": 5,
+     "kind": "stack"
+    }
+   ]
+  },
+  {
+   "sku": "storerams1147_ace_chips_10",
+   "name": "10 Ace Chips",
+   "description": "Ten Ace Chips (speed up a Middleman fusion).",
+   "price": 1000,
+   "repeatable": true,
+   "tags": [
+    "webstore",
+    "supplies_supplies",
+    "store_tab_supplies"
+   ],
+   "items": [
+    {
+     "catalogId": "CURRENCY_TOKEN_EXCHANGE_SPEED_UP",
+     "quantity": 10,
+     "kind": "stack"
+    }
+   ]
+  },
+  {
+   "sku": "single_armour_ramsgiving_helm",
+   "name": "Benson's Disguise",
+   "description": "Armour transmog (head). The game's own Ramsgiving store tile.",
+   "price": 75000,
+   "tags": [
+    "webstore",
+    "store_tab_style",
+    "cat_item_armour_transmog",
+    "cat_item_armour",
+    "skin_armour"
+   ],
+   "items": [
+    {
+     "catalogId": "AR_RAMSGIVING_HELM_00",
+     "quantity": 1,
+     "kind": "stack"
+    }
+   ]
+  }
+ ],
+ "disabledFreePacks": [
+  "dyes1147_all_dyes",
+  "feature_25_chips_keys_premium",
+  "bundle_reward_login_daily",
+  "mega1147_exchange_slot_2",
+  "mega1147_exchange_slot_3"
+ ],
+ "disabledFreePacksNote": "Free claims switched off: All Dyes Pack, the Ace Chips/Patrol Keys/Premium Bounty Tokens pack, the Daily Ramsgate Gift and the free Middleman Fusion Slots. Players keep what they already claimed. Remove an id to bring a pack back. Lady Luck bundles are not touched.",
+ "priceById": {
+  "DYE_BLUE11_DURABLE": 50000,
+  "DYE_BROWN05_DURABLE": 50000,
+  "DYE_GREEN15_DURABLE": 50000,
+  "DYE_GREEN18_DURABLE": 50000,
+  "DYE_HERO_ORANGE_DURABLE": 50000,
+  "DYE_HP08B_PUNK_00_DURABLE": 50000,
+  "DYE_HP08B_PUNK_01_DURABLE": 50000,
+  "DYE_HP08B_PUNK_02_DURABLE": 50000,
+  "DYE_HP09A_ASSASSINS_00_DURABLE": 50000,
+  "DYE_HP09A_ASSASSINS_01_DURABLE": 50000,
+  "DYE_HP09A_ASSASSINS_02_DURABLE": 50000,
+  "DYE_HP09B_COMMANDO_00_DURABLE": 50000,
+  "DYE_HP09B_COMMANDO_01_DURABLE": 50000,
+  "DYE_HP09B_COMMANDO_02_DURABLE": 50000,
+  "DYE_HP10A_CELESTIAL_00_DURABLE": 50000,
+  "DYE_HP10B_RAIDERS_00_DURABLE": 50000,
+  "DYE_HP11B_ENGINEER_00_DURABLE": 50000,
+  "DYE_MOONLIGHT_DURABLE": 50000,
+  "DYE_NIGHTSHADE_DURABLE": 50000,
+  "DYE_ORANGE09_DURABLE": 50000,
+  "DYE_PURPLE02_DURABLE": 50000,
+  "DYE_GRAY01_DURABLE": 500000,
+  "DYE_GRAY02_DURABLE": 500000,
+  "EM_END_BEGINNER_01": 75000,
+  "EM_INTRO_1P_TINYSHIP_SONY": 75000,
+  "EM_INTRO_1P_TINYSHIP_XBOX": 75000,
+  "EM_INTRO_3POINT_00": 75000,
+  "EM_INTRO_3POINT_PARTNER_SUB_00": 75000,
+  "EM_INTRO_3POINT_TRANSLATOR_00": 75000,
+  "EM_INTRO_BEGINNER_01": 75000,
+  "EM_INTRO_BENSONRAM_00": 75000,
+  "EM_INTRO_CB_001": 75000,
+  "EM_INTRO_CULTIST_00": 75000,
+  "EM_INTRO_CUPID_00": 75000,
+  "EM_INTRO_DP_001": 75000,
+  "EM_INTRO_EB_001": 75000,
+  "EM_INTRO_EVENT_SPRING_00": 75000,
+  "EM_INTRO_FACEPLANT_00": 75000,
+  "EM_INTRO_FLAMENCO_00": 75000,
+  "EM_INTRO_GA_001": 75000,
+  "EM_INTRO_GENERIC_001": 75000,
+  "EM_INTRO_GENERIC_002": 75000,
+  "EM_INTRO_GENERIC_003": 75000,
+  "EM_INTRO_HP03_VINE_00": 75000,
+  "EM_INTRO_HP04_BLAZE_00": 75000,
+  "EM_INTRO_HP04_HEAVYLAND_00": 75000,
+  "EM_INTRO_HP05_FLIP_00": 75000,
+  "EM_INTRO_HP05_MANHOLE_00": 75000,
+  "EM_INTRO_HP05_NINJASTAR_00": 75000,
+  "EM_INTRO_HP05_REVERSELOGVANISH_00": 75000,
+  "EM_INTRO_HP05_SMOKEBOMB_00": 75000,
+  "EM_INTRO_HP05_SNEAK_00": 75000,
+  "EM_INTRO_HP05_WHIRLWIND_00": 75000,
+  "EM_INTRO_HP06B_AETHERSURF_00": 75000,
+  "EM_INTRO_HP06B_DANCE_00": 75000,
+  "EM_INTRO_HP06B_HEROLAND_00": 75000,
+  "EM_INTRO_HP06_ANCHORDROP_00": 75000,
+  "EM_INTRO_HP06_BARRELSURF_00": 75000,
+  "EM_INTRO_HP07A_FETCH_00": 75000,
+  "EM_INTRO_HP07A_STONEBURST_00": 75000,
+  "EM_INTRO_HP07A_THRONELANDING_00": 75000,
+  "EM_INTRO_HP07A_WATERFALL_00": 75000,
+  "EM_INTRO_HP07B_CAULDRON_00": 75000,
+  "EM_INTRO_HP07B_COFFINDROP_BAT_00": 75000,
+  "EM_INTRO_HP07B_COFFINDROP_DANCE_00": 75000,
+  "EM_INTRO_HP07B_SMOLLUSKSPLAT_00": 75000,
+  "EM_INTRO_HP07B_TINYSHIP_00": 75000,
+  "EM_INTRO_HP08A_BURIED_00": 75000,
+  "EM_INTRO_HP08A_HEROIC_00": 75000,
+  "EM_INTRO_HP08A_WARCRY_00": 75000,
+  "EM_INTRO_HP08B_SKATEBOARD_00": 75000,
+  "EM_INTRO_HP08B_STYXIAN_00": 75000,
+  "EM_INTRO_HP08B_TRASHKICK_00": 75000,
+  "EM_INTRO_HP09A_ASSASSINS_00": 75000,
+  "EM_INTRO_HP09B_COMMANDO_00": 75000,
+  "EM_INTRO_HP09B_COMMANDO_01": 75000,
+  "EM_INTRO_HP09B_COMMANDO_01_F": 75000,
+  "EM_INTRO_HP10A_CELESTIAL_00": 75000,
+  "EM_INTRO_HP10B_RAIDERS_00": 75000,
+  "EM_INTRO_HP10B_RAIDERS_01": 75000,
+  "EM_INTRO_HP11B_ENGINEER_00": 75000,
+  "EM_INTRO_HP12A_FROSTWARDEN_00": 75000,
+  "EM_INTRO_IH_001": 75000,
+  "EM_INTRO_LAVAROLL_01": 75000,
+  "EM_INTRO_MS_001": 75000,
+  "EM_INTRO_PORTAL_00": 75000,
+  "EM_INTRO_RANDOM": 75000,
+  "EM_INTRO_SONY_SMOKEBOMB_00": 75000,
+  "EM_INTRO_TIMETRAVELER_01": 75000,
+  "EM_PLAYER_1P_FIREBREATH_SONY": 75000,
+  "EM_PLAYER_1P_FIREBREATH_XBOX": 75000,
+  "EM_PLAYER_BEGINNER_01": 75000,
+  "EM_PLAYER_BEGINNER_02": 75000,
+  "EM_PLAYER_BEGINNER_03": 75000,
+  "EM_PLAYER_BEGINNER_04": 75000,
+  "EM_PLAYER_CHEERLEADER_00": 75000,
+  "EM_PLAYER_CONFETTI_FLOWERS_00": 75000,
+  "EM_PLAYER_CULTIST_00": 75000,
+  "EM_PLAYER_DH_DANCE_00": 75000,
+  "EM_PLAYER_EVENT_DARK17_000": 75000,
+  "EM_PLAYER_EVENT_FROST17_000": 75000,
+  "EM_PLAYER_EVENT_FROST17_001": 75000,
+  "EM_PLAYER_EVENT_FROST17_002": 75000,
+  "EM_PLAYER_EVENT_FROST18_000": 75000,
+  "EM_PLAYER_EVENT_SPRING_00": 75000,
+  "EM_PLAYER_FLOWERS_00": 75000,
+  "EM_PLAYER_GENERIC_001": 75000,
+  "EM_PLAYER_GENERIC_002": 75000,
+  "EM_PLAYER_GENERIC_003": 75000,
+  "EM_PLAYER_GENERIC_004": 75000,
+  "EM_PLAYER_GENERIC_005": 75000,
+  "EM_PLAYER_GENERIC_006": 75000,
+  "EM_PLAYER_GENERIC_007": 75000,
+  "EM_PLAYER_GENERIC_008": 75000,
+  "EM_PLAYER_GENERIC_009": 75000,
+  "EM_PLAYER_GENERIC_010": 75000,
+  "EM_PLAYER_GENERIC_011": 75000,
+  "EM_PLAYER_GENERIC_012": 75000,
+  "EM_PLAYER_GENERIC_013": 75000,
+  "EM_PLAYER_GENERIC_014": 75000,
+  "EM_PLAYER_GENERIC_015": 75000,
+  "EM_PLAYER_GENERIC_016": 75000,
+  "EM_PLAYER_GENERIC_017": 75000,
+  "EM_PLAYER_GENERIC_018": 75000,
+  "EM_PLAYER_GENERIC_019": 75000,
+  "EM_PLAYER_GENERIC_020": 75000,
+  "EM_PLAYER_GENERIC_021": 75000,
+  "EM_PLAYER_GENERIC_022": 75000,
+  "EM_PLAYER_GENERIC_023": 75000,
+  "EM_PLAYER_GENERIC_024": 75000,
+  "EM_PLAYER_GENERIC_025": 75000,
+  "EM_PLAYER_GENERIC_026": 75000,
+  "EM_PLAYER_GENERIC_027": 75000,
+  "EM_PLAYER_GENERIC_028": 75000,
+  "EM_PLAYER_HEADEXPLODE_00": 75000,
+  "EM_PLAYER_HEARTDANCE_00": 75000,
+  "EM_PLAYER_HP03_DANCE_00": 75000,
+  "EM_PLAYER_HP03_FIREFLY_00": 75000,
+  "EM_PLAYER_HP03_FLUTE_00": 75000,
+  "EM_PLAYER_HP04_BOULDER_00": 75000,
+  "EM_PLAYER_HP04_DANCE_00": 75000,
+  "EM_PLAYER_HP04_FIREBREATH_00": 75000,
+  "EM_PLAYER_HP04_SHOUT_00": 75000,
+  "EM_PLAYER_HP05_CHERRYBLOSSOM_00": 75000,
+  "EM_PLAYER_HP05_GLYPH_00": 75000,
+  "EM_PLAYER_HP05_KATADANCE_00": 75000,
+  "EM_PLAYER_HP05_KUNGFUTAUNT_00": 75000,
+  "EM_PLAYER_HP05_LOGVANISH_00": 75000,
+  "EM_PLAYER_HP05_MEDITATE_00": 75000,
+  "EM_PLAYER_HP05_SHURIKEN_00": 75000,
+  "EM_PLAYER_HP06B_AETHERCHANNEL_00": 75000,
+  "EM_PLAYER_HP06B_APPLETOSS_00": 75000,
+  "EM_PLAYER_HP06B_BASSDRUM_00": 75000,
+  "EM_PLAYER_HP06B_DANCE_00": 75000,
+  "EM_PLAYER_HP06B_LUNCHTIME_00": 75000,
+  "EM_PLAYER_HP06_CHUG_00": 75000,
+  "EM_PLAYER_HP06_DRUM_00": 75000,
+  "EM_PLAYER_HP06_SAILORDANCE_00": 75000,
+  "EM_PLAYER_HP07A_BURSTINTOFLAMES_00": 75000,
+  "EM_PLAYER_HP07A_DANCE_00": 75000,
+  "EM_PLAYER_HP07A_FIREBALL_00": 75000,
+  "EM_PLAYER_HP07A_HEADSTAND_00": 75000,
+  "EM_PLAYER_HP07A_LEVITATION_00": 75000,
+  "EM_PLAYER_HP07A_ROFL_00": 75000,
+  "EM_PLAYER_HP07B_BROOM_00": 75000,
+  "EM_PLAYER_HP07B_DROPDEAD_00": 75000,
+  "EM_PLAYER_HP07B_HYPNO_00": 75000,
+  "EM_PLAYER_HP07B_POTION_00": 75000,
+  "EM_PLAYER_HP07B_RIP_00": 75000,
+  "EM_PLAYER_HP07B_SKELETONDOG_00": 75000,
+  "EM_PLAYER_HP07B_XYLOPHONE_00": 75000,
+  "EM_PLAYER_HP07B_ZOMBIEWALK_00": 75000,
+  "EM_PLAYER_HP08A_DANCE_00": 75000,
+  "EM_PLAYER_HP08A_HORSETROT_00": 75000,
+  "EM_PLAYER_HP08A_RESPECTFULBOW_00": 75000,
+  "EM_PLAYER_HP08A_RPGIDLE_00": 75000,
+  "EM_PLAYER_HP08A_SHALLNOTPASS_00": 75000,
+  "EM_PLAYER_HP08A_SWORDFLOURISH_00": 75000,
+  "EM_PLAYER_HP08A_SWORDINTHESTONE_00": 75000,
+  "EM_PLAYER_HP08B_BASEBALLTHUG_00": 75000,
+  "EM_PLAYER_HP08B_BOOMBOX_00": 75000,
+  "EM_PLAYER_HP08B_DANCE_00": 75000,
+  "EM_PLAYER_HP08B_GLOWSTICK_00": 75000,
+  "EM_PLAYER_HP08B_SPRAYPAINT_00": 75000,
+  "EM_PLAYER_HP09A_ASSASSINS_00": 75000,
+  "EM_PLAYER_HP09A_ASSASSINS_01": 75000,
+  "EM_PLAYER_HP09A_ASSASSINS_02": 75000,
+  "EM_PLAYER_HP09B_COMMANDO_01": 75000,
+  "EM_PLAYER_HP09B_COMMANDO_03": 75000,
+  "EM_PLAYER_HP10A_CELESTIAL_00": 75000,
+  "EM_PLAYER_HP10A_CELESTIAL_01": 75000,
+  "EM_PLAYER_HP10A_CELESTIAL_02": 75000,
+  "EM_PLAYER_HP10A_CELESTIAL_04": 75000,
+  "EM_PLAYER_HP10B_RAIDERS_00": 75000,
+  "EM_PLAYER_HP10B_RAIDERS_01": 75000,
+  "EM_PLAYER_HP10B_RAIDERS_02": 75000,
+  "EM_PLAYER_HP10B_RAIDERS_03": 75000,
+  "EM_PLAYER_HP11A_ALCHEMIST_02": 75000,
+  "EM_PLAYER_HP11A_ALCHEMIST_05": 75000,
+  "EM_PLAYER_HP12B_MAGICAL_03": 75000,
+  "EM_PLAYER_KISSES_00": 75000,
+  "EM_PLAYER_LAYDOWN_00": 75000,
+  "EM_PLAYER_MAKEUP_00": 75000,
+  "EM_PLAYER_MINDBLOWN_00": 75000,
+  "EM_PLAYER_PUMPKINTHROW_00": 75000,
+  "EM_PLAYER_PUSHUPS_00": 75000,
+  "EM_PLAYER_SEATED_00": 75000,
+  "EM_PLAYER_SEATED_01": 75000,
+  "EM_PLAYER_SONY_BURSTINTOFLAMES_00": 75000,
+  "EM_PLAYER_TRANSLATOR_FIVE_00": 75000,
+  "DYE_PURPLE13_DURABLE": 250000
+ },
+ "priceByIdNote": "Nov 28 (DF-STORE-ALLPICS): one price per item, over its category's price. Dyes added Nov 28: 50,000 Rams; Sunlight Champion (white) and Midnight Champion: 500,000; emotes added Nov 28: 75,000 (the emotes sold before cost the category price, 25,000). Nov 29: Primus (special set) 250,000.",
+ "excludeIdsNote": "DYE_HP14A_RANGER_03_DURABLE (Perception): its dye row dye_14a_ranger_03 is not in the game's armour_dyeinfo_table, so it never shows on the dye screen."
+}
